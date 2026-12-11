@@ -10,7 +10,7 @@ OpenCode loads [Agent Skills](https://opencode.ai/docs/skills) from `~/.config/o
 ## Install for all your projects
 
 ```bash
-git clone https://github.com/saekyz/10x-team.git ~/.dev-agents
+git clone https://github.com/saekyz/dev-agents.git ~/.dev-agents
 mkdir -p ~/.config/opencode/skills
 for s in ~/.dev-agents/skills/*/; do ln -sfn "$s" ~/.config/opencode/skills/"$(basename "$s")"; done
 ```
@@ -20,7 +20,7 @@ for s in ~/.dev-agents/skills/*/; do ln -sfn "$s" ~/.config/opencode/skills/"$(b
 Run from the root of the project that should use the skills:
 
 ```bash
-git clone https://github.com/saekyz/10x-team.git /tmp/dev-agents
+git clone https://github.com/saekyz/dev-agents.git /tmp/dev-agents
 mkdir -p .opencode/skills
 cp -R /tmp/dev-agents/skills/* .opencode/skills/
 ```

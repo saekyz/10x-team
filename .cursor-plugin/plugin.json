@@ -2,8 +2,8 @@
   "name": "dev-agents",
   "version": "0.5.0",
   "description": "Dev Agents: 12 engineering-team role skills plus an orchestrator for Cursor",
-  "homepage": "https://github.com/saekyz/10x-team",
-  "repository": "https://github.com/saekyz/10x-team",
+  "homepage": "https://github.com/saekyz/dev-agents",
+  "repository": "https://github.com/saekyz/dev-agents",
   "license": "MIT",
   "keywords": ["skills", "dev-agents", "product", "ai"]
 }

@@ -27,4 +27,4 @@ The only files created are `.agents/` project state files in your local project 
 
 ## Contact
 
-If you have questions about this privacy policy, open an issue at https://github.com/saekyz/10x-team/issues.
+If you have questions about this privacy policy, open an issue at https://github.com/saekyz/dev-agents/issues.

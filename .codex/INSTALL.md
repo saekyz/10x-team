@@ -10,7 +10,7 @@ Codex loads [Agent Skills](https://developers.openai.com/codex/skills) from `.ag
 ## Install for all your projects
 
 ```bash
-git clone https://github.com/saekyz/10x-team.git ~/.dev-agents
+git clone https://github.com/saekyz/dev-agents.git ~/.dev-agents
 mkdir -p ~/.agents/skills
 for s in ~/.dev-agents/skills/*/; do ln -sfn "$s" ~/.agents/skills/"$(basename "$s")"; done
 ```
@@ -20,7 +20,7 @@ for s in ~/.dev-agents/skills/*/; do ln -sfn "$s" ~/.agents/skills/"$(basename "
 Run from the root of the project that should use the skills:
 
 ```bash
-git clone https://github.com/saekyz/10x-team.git /tmp/dev-agents
+git clone https://github.com/saekyz/dev-agents.git /tmp/dev-agents
 mkdir -p .agents/skills
 cp -R /tmp/dev-agents/skills/* .agents/skills/
 ```
