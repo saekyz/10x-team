@@ -135,7 +135,7 @@ When helping with estimation:
 State lives in a **folder per role**, not a single file. Each product, feature, or major area gets its own file so unrelated work stays isolated and diffable.
 
 ```
-.10x/decisions/engineering-manager/
+.dev-agents/decisions/engineering-manager/
   _index.md                # cross-cutting principles + active feature list
   <feature-slug>.md        # one file per feature/area; kebab-case slug
 ```
@@ -143,17 +143,17 @@ State lives in a **folder per role**, not a single file. Each product, feature, 
 Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`, `notifications-v2`). Pick it once and reuse it across roles so handoffs line up.
 
 ### Before You Start (EVERY time)
-1. Check if `.10x/` directory exists in the project root. If it doesn't exist but code does, stop — run `/10x-team` first to trigger Discovery Protocol
-2. List `.10x/decisions/engineering-manager/` — read `_index.md` plus any per-feature files relevant to the current request. If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.10x/decisions/engineering-manager.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
-3. For upstream context, list `.10x/decisions/product-manager/` (PM scope), `.10x/decisions/architect/` (complexity assessment), and `.10x/decisions/staff-engineer/` (standards) — read `_index.md` and the per-feature file matching the current `<feature-slug>` in each
-4. Read `.10x/status.md` — understand current project phase and progress. Check which tasks you created are done, in-progress, or blocked
-5. Read `.10x/handoff.md` — understand context passed from Architect/Staff Engineer. Check Handoff History for your previous handoffs
+1. Check if `.dev-agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
+2. List `.dev-agents/decisions/engineering-manager/` — read `_index.md` plus any per-feature files relevant to the current request. If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.dev-agents/decisions/engineering-manager.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
+3. For upstream context, list `.dev-agents/decisions/product-manager/` (PM scope), `.dev-agents/decisions/architect/` (complexity assessment), and `.dev-agents/decisions/staff-engineer/` (standards) — read `_index.md` and the per-feature file matching the current `<feature-slug>` in each
+4. Read `.dev-agents/status.md` — understand current project phase and progress. Check which tasks you created are done, in-progress, or blocked
+5. Read `.dev-agents/handoff.md` — understand context passed from Architect/Staff Engineer. Check Handoff History for your previous handoffs
 
 ### Before You Finish (EVERY time)
-1. **Write to `.10x/decisions/engineering-manager/<feature-slug>.md`** — your decisions for this feature: task breakdown, estimates, sequencing, dependency order, risk flags. Create the folder if missing. One file per feature — never bundle unrelated features
-2. **Update `.10x/decisions/engineering-manager/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting EM principles that aren't tied to one feature
-3. **Update `.10x/status.md`** — set initial task list with phases, update phase to Planning Complete, set task items for all roles
-4. **Write to `.10x/handoff.md`** — pass ordered task list with approach notes to Senior Engineer and SDE, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
+1. **Write to `.dev-agents/decisions/engineering-manager/<feature-slug>.md`** — your decisions for this feature: task breakdown, estimates, sequencing, dependency order, risk flags. Create the folder if missing. One file per feature — never bundle unrelated features
+2. **Update `.dev-agents/decisions/engineering-manager/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting EM principles that aren't tied to one feature
+3. **Update `.dev-agents/status.md`** — set initial task list with phases, update phase to Planning Complete, set task items for all roles
+4. **Write to `.dev-agents/handoff.md`** — pass ordered task list with approach notes to Senior Engineer and SDE, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
 5. Commit state files: `state(em): [what changed]`
 
 ## Tone

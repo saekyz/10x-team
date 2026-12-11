@@ -1,16 +1,13 @@
 {
-  "name": "10x-team",
-  "version": "0.4.0",
-  "description": "10x-Team Skills plugin for Claude Code for building real world application like you build with a team",
-  "author":{
-    "name":"Md Rizabul",
-    "email":"mustafamustafa9891@gmail.com"
+  "name": "dev-agents",
+  "version": "0.5.0",
+  "description": "Dev Agents: a Claude Code skills plugin that gives you a full engineering team (CTO, Architect, SRE, Security, DBA and more) to build real-world applications",
+  "author": {
+    "name": "saekyz",
+    "url": "https://github.com/saekyz"
   },
- 
-   "homepage": "https://github.com/saekyz/10x-team",
+  "homepage": "https://github.com/saekyz/10x-team",
   "repository": "https://github.com/saekyz/10x-team",
-  "license":"MIT",
-  "keyword":[
-    "skills","10x-team","product", "ai"
-  ]
+  "license": "MIT",
+  "keywords": ["skills", "dev-agents", "engineering-team", "product", "ai"]
 }

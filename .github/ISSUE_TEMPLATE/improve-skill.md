@@ -7,7 +7,7 @@ assignees: ''
 ---
 
 ## Which Skill?
-<!-- e.g., /cto, /10x-team, /sde -->
+<!-- e.g., /cto, /dev-agents, /sde -->
 
 ## What's the Problem?
 <!-- What doesn't work well or is missing -->

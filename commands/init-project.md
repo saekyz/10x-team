@@ -1,23 +1,23 @@
-# /init-project — Initialize Project State for 10x-Team
+# /init-project — Initialize Project State for Dev Agents
 
-Set up the shared project state files that enable communication between all 10x-Team skills.
+Set up the shared project state files that enable communication between all Dev Agents skills.
 
 ## Steps
 
-1. **Check if state already exists** — Look for a `.10x/` directory in the project root. If it exists, tell the user and ask if they want to reset it.
+1. **Check if state already exists** — Look for a `.dev-agents/` directory in the project root. If it exists, tell the user and ask if they want to reset it.
 
-2. **Create the `.10x/` directory**, the `adrs/` subfolder, and three state files:
+2. **Create the `.dev-agents/` directory**, the `adrs/` subfolder, and three state files:
 
-### `.10x/adrs/` directory
+### `.dev-agents/adrs/` directory
 
 Create this folder for Architecture Decision Records. Add a `.gitkeep` file so it's tracked by git. ADRs will be written here during the Design phase before any implementation begins.
 
-### `.10x/decisions.md`
+### `.dev-agents/decisions.md`
 
 ```markdown
 # Project Decisions
 
-> This file is the shared brain of the 10x-Team. Every role reads it before acting and writes to it after deciding. Append only — never delete or overwrite another role's decisions.
+> This file is the shared brain of the Dev Agents. Every role reads it before acting and writes to it after deciding. Append only — never delete or overwrite another role's decisions.
 
 ## Project: [Ask user for project name]
 Started: [Today's date]
@@ -34,7 +34,7 @@ Started: [Today's date]
 -->
 ```
 
-### `.10x/status.md`
+### `.dev-agents/status.md`
 
 ```markdown
 # Project Status
@@ -73,7 +73,7 @@ Started: [Today's date]
 (none identified yet)
 ```
 
-### `.10x/handoff.md`
+### `.dev-agents/handoff.md`
 
 ```markdown
 # Current Handoff
@@ -98,8 +98,8 @@ Project state initialized. Ready for the first role to begin work.
 (none yet)
 ```
 
-3. **Add `.10x/` to `.gitignore` check** — Ask the user: "Should I add `.10x/` to `.gitignore` (private state) or leave it tracked (shared with team)?" Default to tracked.
+3. **Add `.dev-agents/` to `.gitignore` check** — Ask the user: "Should I add `.dev-agents/` to `.gitignore` (private state) or leave it tracked (shared with team)?" Default to tracked.
 
-4. **Commit the state files** — Stage and commit with message: `chore(10x): initialize project state`
+4. **Commit the state files** — Stage and commit with message: `chore(dev-agents): initialize project state`
 
-5. **Confirm** — Tell the user: "Project state initialized. All 10x-Team skills will now read and write to `.10x/` to share decisions, track progress, and pass context between roles."
+5. **Confirm** — Tell the user: "Project state initialized. All Dev Agents skills will now read and write to `.dev-agents/` to share decisions, track progress, and pass context between roles."

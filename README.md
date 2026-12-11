@@ -1,4 +1,4 @@
-# 10x-Team
+# Dev Agents
 
 A Claude Code plugin that gives you an entire engineering team as AI skills. 12 specialized roles — CTO, Architect, SRE, Security Engineer, and more — that share context, track decisions, and hand off work to each other.
 
@@ -9,10 +9,14 @@ One developer. A full team's coverage.
 From within Claude Code:
 
 ```
-/plugin marketplace add Jaan-Mustafa/10x-Team
-/plugin install 10x-Team@10x-Team-dev
+/plugin marketplace add saekyz/10x-team
+/plugin install dev-agents@dev-agents-marketplace
 /reload-plugins
 ```
+
+### Upgrading from 10x-Team
+
+This plugin used to be called **10x-Team**. If you installed it under the old name, remove it and install `dev-agents` as shown above. Projects that already have a `.10x/` state folder can keep their history by renaming it: `mv .10x .dev-agents`.
 
 ## Available Skills
 
@@ -20,7 +24,7 @@ From within Claude Code:
 
 | Skill | Use When |
 |-------|----------|
-| `/10x-team` | **Building projects end-to-end** — brainstorms first, then moves through strategy, design, planning, implementation, testing, and deployment with hard gates at every phase |
+| `/dev-agents` | **Building projects end-to-end** — brainstorms first, then moves through strategy, design, planning, implementation, testing, and deployment with hard gates at every phase |
 
 ### Individual Roles
 
@@ -41,7 +45,7 @@ From within Claude Code:
 
 ## How Roles Communicate
 
-Skills share context across conversations through file-based project state in `.10x/`.
+Skills share context across conversations through file-based project state in `.dev-agents/`.
 
 ### Setup
 
@@ -52,7 +56,7 @@ Skills share context across conversations through file-based project state in `.
 ### State Structure
 
 ```
-.10x/
+.dev-agents/
 ├── status.md              # Current phase, task progress, blockers
 ├── handoff.md             # Context passed from one role to the next
 ├── decisions/             # One file per role
@@ -76,26 +80,26 @@ Skills share context across conversations through file-based project state in `.
 
 ```
 /cto decides "Use Razorpay"
-  → writes decision to .10x/decisions/cto.md
+  → writes decision to .dev-agents/decisions/cto.md
   → writes handoff context for PM and Architect
 
 /principal-architect designs the payment service
-  → reads CTO decision from .10x/decisions/cto.md
+  → reads CTO decision from .dev-agents/decisions/cto.md
   → designs with full context
-  → writes architecture to .10x/decisions/architect.md
+  → writes architecture to .dev-agents/decisions/architect.md
 
 /sde implements the payment webhook
   → reads ALL decision files
   → codes with full team context
-  → writes what was built to .10x/decisions/sde.md
+  → writes what was built to .dev-agents/decisions/sde.md
 ```
 
-Every role reads its dependencies before acting and writes its decisions after completing work. The orchestrator (`/10x-team`) enforces this with hard gates at every phase transition.
+Every role reads its dependencies before acting and writes its decisions after completing work. The orchestrator (`/dev-agents`) enforces this with hard gates at every phase transition.
 
 ## Usage Examples
 
 ```
-> /10x-team Build me a URL shortener with analytics
+> /dev-agents Build me a URL shortener with analytics
 
 > /cto Should we build our own payment system or use Razorpay?
 
@@ -111,12 +115,12 @@ Every role reads its dependencies before acting and writes its decisions after c
 ## Project Structure
 
 ```
-10x-Team/
+10x-team/
 ├── .claude-plugin/
 │   ├── plugin.json              # Plugin manifest
 │   └── marketplace.json         # Marketplace registry
 ├── skills/
-│   ├── 10x-team/SKILL.md       # Orchestrator — all 12 roles
+│   ├── dev-agents/SKILL.md       # Orchestrator — all 12 roles
 │   ├── cto/SKILL.md
 │   ├── product-manager/SKILL.md
 │   ├── principal-architect/SKILL.md
@@ -130,7 +134,7 @@ Every role reads its dependencies before acting and writes its decisions after c
 │   ├── qa-engineer/SKILL.md
 │   └── engineering-manager/SKILL.md
 ├── commands/
-│   └── init-project.md          # Initialize .10x/ project state
+│   └── init-project.md          # Initialize .dev-agents/ project state
 ├── tests/
 │   └── validate-skills.test.js  # Skill structure validation
 └── docs/
@@ -179,9 +183,9 @@ Detailed guidance for each phase.
 
 ## Project State Protocol
 ### Before You Start (EVERY time)
-Read relevant .10x/decisions/ files.
+Read relevant .dev-agents/decisions/ files.
 ### Before You Finish (EVERY time)
-Write your decisions to .10x/decisions/<role>.md.
+Write your decisions to .dev-agents/decisions/<role>.md.
 
 ## Key Principles
 Core rules that guide the skill's behavior.
@@ -213,8 +217,8 @@ node tests/validate-skills.test.js
 
 ### Reporting Issues
 
-Found a bug or have an idea? [Open an issue](https://github.com/Jaan-Mustafa/10x-Team/issues).
+Found a bug or have an idea? [Open an issue](https://github.com/saekyz/10x-team/issues).
 
 ## License
 
-MIT
+MIT. Dev Agents started as a fork of [10x-Team](https://github.com/Jaan-Mustafa/10x-Team) by Md Rizabul; see [LICENSE](LICENSE).

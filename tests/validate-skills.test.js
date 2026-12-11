@@ -1,5 +1,5 @@
 /**
- * Validation tests for 10x-Team skills.
+ * Validation tests for Dev Agents skills.
  *
  * Tests that every SKILL.md has the required structure, valid metadata,
  * and that cross-references between skills are correct.
@@ -15,7 +15,7 @@ const path = require('path');
 const assert = require('assert');
 
 const SKILLS_DIR = path.join(__dirname, '..', 'skills');
-const ORCHESTRATOR_SKILL = '10x-team';
+const ORCHESTRATOR_SKILL = 'dev-agents';
 
 // Required sections every skill must have.
 // Each entry can be a string or an array of alternatives (any one must match).
@@ -259,13 +259,13 @@ function runTests() {
         'Should have "Before You Finish", "During Phase Transitions", or phase-gate checklists');
     });
 
-    test(`${skill}: state protocol references .10x/ files`, () => {
-      assert(content.includes('.10x/decisions/'),
-        'Should reference .10x/decisions/ folder');
-      assert(content.includes('.10x/status.md'),
-        'Should reference .10x/status.md');
-      assert(content.includes('.10x/handoff.md'),
-        'Should reference .10x/handoff.md');
+    test(`${skill}: state protocol references .dev-agents/ files`, () => {
+      assert(content.includes('.dev-agents/decisions/'),
+        'Should reference .dev-agents/decisions/ folder');
+      assert(content.includes('.dev-agents/status.md'),
+        'Should reference .dev-agents/status.md');
+      assert(content.includes('.dev-agents/handoff.md'),
+        'Should reference .dev-agents/handoff.md');
     });
   }
 
@@ -274,8 +274,8 @@ function runTests() {
 
   const orchestratorContent = readSkill(ORCHESTRATOR_SKILL);
 
-  test('orchestrator skill (10x-team) exists', () => {
-    assert(orchestratorContent, '10x-team/SKILL.md should exist');
+  test('orchestrator skill (dev-agents) exists', () => {
+    assert(orchestratorContent, 'dev-agents/SKILL.md should exist');
   });
 
   if (orchestratorContent) {
@@ -307,7 +307,7 @@ function runTests() {
     for (const skill of nonOrchestratorSkills) {
       test(`skill "${skill}" is referenced by orchestrator`, () => {
         assert(uniqueRefs.includes(skill),
-          `Skill "${skill}" exists but is not referenced in 10x-team orchestrator`);
+          `Skill "${skill}" exists but is not referenced in dev-agents orchestrator`);
       });
     }
   }
