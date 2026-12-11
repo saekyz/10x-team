@@ -27,7 +27,7 @@ cp -R /tmp/dev-agents/skills/* .opencode/skills/
 
 ## Usage
 
-Start with the orchestrator skill, `10x-team` (`skills/10x-team/SKILL.md`). It runs the full flow and switches between the 12 role skills (`cto`, `product-manager`, `principal-architect`, `staff-engineer`, `engineering-manager`, `senior-engineer`, `sde`, `dba`, `security-engineer`, `qa-engineer`, `devops-engineer`, `sre`). You can also call any role skill directly.
+Start with the orchestrator skill, `dev-agents` (`skills/dev-agents/SKILL.md`). It runs the full flow and switches between the 12 role skills (`cto`, `product-manager`, `principal-architect`, `staff-engineer`, `engineering-manager`, `senior-engineer`, `sde`, `dba`, `security-engineer`, `qa-engineer`, `devops-engineer`, `sre`). You can also call any role skill directly.
 
 ## Update
 
