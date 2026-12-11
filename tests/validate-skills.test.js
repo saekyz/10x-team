@@ -14,8 +14,16 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 
-const SKILLS_DIR = path.join(__dirname, '..', 'skills');
+const i18n = require('../scripts/i18n/lib.cjs');
+
+const ROOT = path.join(__dirname, '..');
 const ORCHESTRATOR_SKILL = 'dev-agents';
+
+// Set per plugin being validated: the English plugin at the repo root, then
+// each generated translation (e.g. pt-BR/). See runTests() at the bottom.
+let SKILLS_DIR = path.join(ROOT, 'skills');
+// Maps an English heading/phrase to the one used by the plugin being validated.
+let t = (english) => english;
 
 // Required sections every skill must have.
 // Each entry can be a string or an array of alternatives (any one must match).
@@ -23,7 +31,7 @@ const REQUIRED_SECTIONS = [
   'HARD-GATE',
   'Anti-Pattern',
   'Checklist',
-  ['Process Flow', 'Delivery Flow'],
+  ['Process Flow', 'Full Project Delivery Flow'],
   'Key Principles',
   ['Anti-Patterns to Flag', 'Role Switching Rules'],
   'Tone',
@@ -85,7 +93,9 @@ function parseFrontmatter(content) {
 
 // ========== Run tests ==========
 
-function runTests() {
+function runTests(pluginRoot, label) {
+  SKILLS_DIR = path.join(pluginRoot, 'skills');
+  console.log(`\n========== ${label} ==========`);
   const skillDirs = getSkillDirs();
 
   // ========== 1. Every skill folder has a SKILL.md ==========
@@ -147,7 +157,7 @@ function runTests() {
     if (!content) continue;
 
     for (const section of REQUIRED_SECTIONS) {
-      const alternatives = Array.isArray(section) ? section : [section];
+      const alternatives = (Array.isArray(section) ? section : [section]).map(t);
       const label = alternatives.join(' or ');
 
       test(`${skill}: has "${label}" section`, () => {
@@ -192,8 +202,8 @@ function runTests() {
 
     test(`${skill}: checklist has numbered steps`, () => {
       // Find the checklist section
-      const checklistIdx = content.indexOf('## Checklist');
-      const brainstormChecklistIdx = content.indexOf('### Brainstorming Checklist');
+      const checklistIdx = content.indexOf(`## ${t('Checklist')}`);
+      const brainstormChecklistIdx = content.indexOf(`### ${t('Brainstorming Checklist')}`);
       const idx = checklistIdx !== -1 ? checklistIdx : brainstormChecklistIdx;
       assert(idx !== -1, 'Should have a Checklist section');
 
@@ -220,9 +230,9 @@ function runTests() {
     if (!content) continue;
 
     test(`${skill}: process flow has visual structure`, () => {
-      const flowIdx = content.indexOf('## Process Flow') !== -1
-        ? content.indexOf('## Process Flow')
-        : content.indexOf('## Full Project Delivery Flow');
+      const flowIdx = content.indexOf(`## ${t('Process Flow')}`) !== -1
+        ? content.indexOf(`## ${t('Process Flow')}`)
+        : content.indexOf(`## ${t('Full Project Delivery Flow')}`);
       assert(flowIdx !== -1, 'Should have a Process Flow or Delivery Flow section');
 
       const afterFlow = content.slice(flowIdx);
@@ -244,17 +254,17 @@ function runTests() {
 
     test(`${skill}: has state read instructions`, () => {
       // Orchestrator uses "At Project Start", individual skills use "Before You Start"
-      const hasReadInstructions = content.includes('Before You Start') ||
-        content.includes('At Project Start');
+      const hasReadInstructions = content.includes(t('Before You Start')) ||
+        content.includes(t('At Project Start'));
       assert(hasReadInstructions,
         'Should have "Before You Start" or "At Project Start" instructions');
     });
 
     test(`${skill}: has state write instructions`, () => {
       // Orchestrator uses HARD-GATE checklists at each phase, individual skills use "Before You Finish"
-      const hasWriteInstructions = content.includes('Before You Finish') ||
-        content.includes('During Phase Transitions') ||
-        content.includes('Before moving to Phase');
+      const hasWriteInstructions = content.includes(t('Before You Finish')) ||
+        content.includes(t('During Phase Transitions')) ||
+        content.includes(t('Before moving to Phase'));
       assert(hasWriteInstructions,
         'Should have "Before You Finish", "During Phase Transitions", or phase-gate checklists');
     });
@@ -315,7 +325,7 @@ function runTests() {
   // ========== 9. Plugin manifest validation ==========
   console.log('\n--- Plugin Manifest ---');
 
-  const pluginPath = path.join(__dirname, '..', '.claude-plugin', 'plugin.json');
+  const pluginPath = path.join(pluginRoot, '.claude-plugin', 'plugin.json');
 
   test('plugin.json exists', () => {
     assert(fs.existsSync(pluginPath), '.claude-plugin/plugin.json should exist');
@@ -334,9 +344,10 @@ function runTests() {
   });
 
   // ========== 9b. Other platform manifests and guides ==========
+  // Only the English plugin ships for other platforms.
+  if (pluginRoot === ROOT) {
   console.log('\n--- Other Platforms ---');
 
-  const ROOT = path.join(__dirname, '..');
   const PLATFORM_MANIFESTS = ['gemini-extension.json', '.cursor-plugin/plugin.json'];
 
   for (const rel of PLATFORM_MANIFESTS) {
@@ -376,12 +387,13 @@ function runTests() {
       }
     });
   }
+  }
 
   // ========== 10. No broken internal references ==========
   console.log('\n--- Internal Consistency ---');
 
   test('README.md skill table matches actual skills', () => {
-    const readmePath = path.join(__dirname, '..', 'README.md');
+    const readmePath = path.join(pluginRoot, 'README.md');
     const readme = fs.readFileSync(readmePath, 'utf-8');
 
     for (const skill of skillDirs) {
@@ -390,9 +402,74 @@ function runTests() {
     }
   });
 
-  // ========== Summary ==========
-  console.log(`\n=== Results: ${passed} passed, ${failed} failed ===`);
-  if (failed > 0) process.exit(1);
 }
 
-runTests();
+// ========== Generated translations (e.g. pt-BR/) ==========
+
+function runTranslationTests(locale) {
+  const config = i18n.loadConfig(locale);
+  const outDir = path.join(ROOT, config.outDir);
+  const label = `Translation ${locale} (${config.outDir}/)`;
+
+  if (!fs.existsSync(outDir)) {
+    console.log(`\n========== ${label} ==========`);
+    console.log(`  SKIP: ${config.outDir}/ has not been generated yet`);
+    return;
+  }
+
+  t = i18n.headingTranslator(config);
+  runTests(outDir, label);
+  t = (english) => english;
+
+  console.log('\n--- Translation Coverage ---');
+
+  const englishSkills = fs.readdirSync(path.join(ROOT, 'skills'));
+  const translatedSkills = fs.existsSync(path.join(outDir, 'skills'))
+    ? fs.readdirSync(path.join(outDir, 'skills')) : [];
+
+  test(`${locale}: has the same skills as the English plugin`, () => {
+    assert.deepStrictEqual([...translatedSkills].sort(), [...englishSkills].sort());
+  });
+
+  test(`${locale}: plugin name is distinct from the English plugin`, () => {
+    const plugin = JSON.parse(fs.readFileSync(path.join(outDir, '.claude-plugin', 'plugin.json'), 'utf-8'));
+    assert.strictEqual(plugin.name, config.plugin.name);
+  });
+
+  test(`${locale}: listed in the marketplace`, () => {
+    const marketplace = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin', 'marketplace.json'), 'utf-8'));
+    const entry = marketplace.plugins.find((p) => p.name === config.plugin.name);
+    assert(entry, `marketplace.json should list ${config.plugin.name}`);
+    assert.strictEqual(entry.source, `./${config.outDir}`);
+  });
+
+  // A stale translation is expected right after an English change is merged:
+  // the Translate workflow regenerates it. So this only warns.
+  const status = i18n.translationStatus(locale);
+  const behind = [...status.missing, ...status.stale, ...status.orphaned];
+  if (behind.length) {
+    console.log(`  WARN: ${behind.length} file(s) not yet regenerated from English: ${behind.join(', ')}`);
+    console.log('        The Translate workflow updates them after the change reaches main.');
+  } else {
+    console.log(`  OK: all ${status.upToDate.length} translated files match their English source`);
+  }
+}
+
+function validateMarketplaceSources() {
+  console.log('\n--- Marketplace ---');
+  const marketplace = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin', 'marketplace.json'), 'utf-8'));
+  for (const p of marketplace.plugins || []) {
+    test(`marketplace plugin "${p.name}" source exists`, () => {
+      const source = path.join(ROOT, p.source);
+      assert(fs.existsSync(path.join(source, '.claude-plugin', 'plugin.json')),
+        `${p.source}/.claude-plugin/plugin.json should exist`);
+    });
+  }
+}
+
+runTests(ROOT, 'English plugin');
+validateMarketplaceSources();
+for (const locale of i18n.listLocales()) runTranslationTests(locale);
+
+console.log(`\n=== Results: ${passed} passed, ${failed} failed ===`);
+if (failed > 0) process.exit(1);

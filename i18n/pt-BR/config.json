@@ -1,0 +1,37 @@
+{
+  "locale": "pt-BR",
+  "language": "Brazilian Portuguese (pt-BR)",
+  "outDir": "pt-BR",
+  "plugin": {
+    "name": "dev-agents-pt-br",
+    "description": "Dev Agents em português do Brasil: um plugin de skills para o Claude Code que te dá um time de engenharia completo (CTO, Arquiteto, SRE, Segurança, DBA e mais) para construir aplicações reais",
+    "marketplaceDescription": "Dev Agents em português do Brasil (tradução gerada automaticamente da versão em inglês)",
+    "keywords": ["skills", "dev-agents", "engineering-team", "product", "ai", "pt-br"]
+  },
+  "headings": {
+    "Anti-Pattern": "Antipadrão",
+    "Checklist": "Checklist",
+    "Brainstorming Checklist": "Checklist de Brainstorming",
+    "Process Flow": "Fluxo do Processo",
+    "Full Project Delivery Flow": "Fluxo Completo de Entrega do Projeto",
+    "Key Principles": "Princípios-Chave",
+    "Anti-Patterns to Flag": "Antipadrões a Sinalizar",
+    "Role Switching Rules": "Regras de Troca de Papel",
+    "Tone": "Tom",
+    "Project State Protocol": "Protocolo de Estado do Projeto",
+    "Before You Start": "Antes de Começar",
+    "Before You Finish": "Antes de Terminar",
+    "At Project Start": "No Início do Projeto",
+    "During Phase Transitions": "Durante as Transições de Fase",
+    "Before moving to Phase": "Antes de passar para a Fase"
+  },
+  "keepInEnglish": [
+    "Everything inside YAML frontmatter except the value of `description`",
+    "The `<HARD-GATE>` and `</HARD-GATE>` tags",
+    "Skill names and slash commands such as `/dev-agents`, `/cto`, `/init-project`, `/commit`",
+    "File and folder paths such as `.agents/status.md`, `.agents/decisions/`, `skills/`",
+    "Shell commands, code, git commands, config keys and identifiers inside backticks or code blocks",
+    "Commit types and conventional commit prefixes (feat, fix, chore, docs, refactor, test)",
+    "Widely used technical terms that Brazilian developers use in English (e.g. deploy, rollback, pull request, merge, commit, branch, feature flag, on-call, runbook, SLO, SLA, ADR, backlog, sprint, code review)"
+  ]
+}

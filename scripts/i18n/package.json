@@ -1,0 +1,9 @@
+{
+  "name": "dev-agents-i18n",
+  "private": true,
+  "description": "CI-only dependency for scripts/i18n/translate.mjs. The plugin itself has no dependencies.",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

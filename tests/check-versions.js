@@ -10,6 +10,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const i18n = require('../scripts/i18n/lib.cjs');
+
 const ROOT = path.join(__dirname, '..');
 
 // Each entry: manifest path (relative to repo root) and a function that
@@ -32,6 +34,11 @@ const MANIFESTS = [
   },
   { file: '.cursor-plugin/plugin.json', read: (j) => [{ label: 'version', version: j.version }] },
   { file: 'gemini-extension.json', read: (j) => [{ label: 'version', version: j.version }] },
+  // Generated translations (e.g. pt-BR/), once they exist.
+  ...i18n.listLocales().map((locale) => ({
+    file: `${i18n.loadConfig(locale).outDir}/.claude-plugin/plugin.json`,
+    read: (j) => [{ label: 'version', version: j.version }],
+  })),
 ];
 
 let errors = 0;
@@ -74,6 +81,8 @@ for (const e of entries) {
 
 if (versions.length > 1) {
   console.log(`\n✗ Manifest versions do not match: ${versions.join(', ')}`);
+  console.log('  After bumping the version, run `node scripts/i18n/translate.mjs --manifests-only`');
+  console.log('  to sync the translated plugins (no API key needed).');
   errors++;
 }
 
