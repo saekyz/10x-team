@@ -5,28 +5,35 @@
  * marketplace. The output is generated: never edit it by hand.
  *
  * Only files whose English source (or the locale config) changed since the
- * last run are sent to the Claude API; the rest are reused from the lock file.
+ * last run are translated; the rest are reused from the lock file.
+ *
+ * Translation runs through the Claude Code CLI (`claude -p`), so it can use a
+ * Claude subscription (Pro/Max) via CLAUDE_CODE_OAUTH_TOKEN from
+ * `claude setup-token`. ANTHROPIC_API_KEY works too, if set instead.
  *
  * Usage (from the repo root):
  *   node scripts/i18n/translate.mjs                    # translate what changed, all locales
  *   node scripts/i18n/translate.mjs --locale pt-BR     # one locale
- *   node scripts/i18n/translate.mjs --manifests-only   # only sync manifests and versions, no API calls
+ *   node scripts/i18n/translate.mjs --manifests-only   # only sync manifests and versions, no Claude calls
  *   node scripts/i18n/translate.mjs --fake --out DIR   # offline test: "translates" by swapping headings only
  *
- * Needs ANTHROPIC_API_KEY (or another credential the Anthropic SDK picks up)
- * unless --manifests-only or --fake is given. Install the SDK first with
- * `npm ci --prefix scripts/i18n`.
+ * Needs the `claude` CLI on PATH (`npm install -g @anthropic-ai/claude-code`)
+ * and a login (CLAUDE_CODE_OAUTH_TOKEN, or a local `claude` login) unless
+ * --manifests-only or --fake is given.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const lib = require('./lib.cjs');
 
-const MODEL = 'claude-opus-5-5';
-const CONCURRENCY = 3;
+const MODEL = 'opus'; // Claude Code alias for the current Opus model
+const EFFORT = 'medium';
+const CONCURRENCY = 2;
 const MAX_ATTEMPTS = 2;
 
 // ---------- CLI ----------
@@ -136,46 +143,64 @@ ${keep}
 Return the complete translated file between <translation> and </translation>, and nothing else.`;
 }
 
-let client;
-async function getClient() {
-  if (client) return client;
-  let Anthropic;
-  try {
-    ({ default: Anthropic } = await import('@anthropic-ai/sdk'));
-  } catch {
-    throw new Error('The Anthropic SDK is not installed. Run: npm ci --prefix scripts/i18n');
+let systemPromptFile;
+function getSystemPromptFile(config) {
+  if (!systemPromptFile) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dev-agents-i18n-'));
+    systemPromptFile = path.join(dir, 'system-prompt.txt');
+    fs.writeFileSync(systemPromptFile, buildSystemPrompt(config));
   }
-  client = new Anthropic();
-  return client;
+  return systemPromptFile;
+}
+
+/** Runs one non-interactive `claude -p` turn with no tools and returns its JSON result. */
+function runClaude(prompt, config) {
+  const cliArgs = [
+    '-p',
+    '--model', MODEL,
+    '--effort', EFFORT,
+    '--system-prompt-file', getSystemPromptFile(config),
+    '--tools', '',
+    '--disallowedTools', 'mcp__*',
+    '--strict-mcp-config',
+    '--setting-sources', '',
+    '--no-session-persistence',
+    '--max-turns', '1',
+    '--output-format', 'json',
+  ];
+  return new Promise((resolve, reject) => {
+    // Run outside the repo so no project CLAUDE.md, settings or plugins load.
+    const child = spawn('claude', cliArgs, { cwd: os.tmpdir(), stdio: ['pipe', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (d) => { stdout += d; });
+    child.stderr.on('data', (d) => { stderr += d; });
+    child.on('error', (e) => {
+      reject(e.code === 'ENOENT'
+        ? new Error('The claude CLI is not installed. Run: npm install -g @anthropic-ai/claude-code')
+        : e);
+    });
+    child.on('close', (code) => {
+      let result;
+      try { result = JSON.parse(stdout); } catch { /* fall through */ }
+      if (!result) {
+        reject(new Error(`claude exited with code ${code}: ${(stderr || stdout).trim().slice(0, 500)}`));
+      } else if (result.is_error || code !== 0) {
+        reject(new Error(`claude reported an error: ${String(result.result || result.subtype || stderr).slice(0, 500)}`));
+      } else {
+        resolve(result);
+      }
+    });
+    child.stdin.end(prompt);
+  });
 }
 
 async function translateWithClaude(rel, source, config) {
-  const anthropic = await getClient();
-  const system = buildSystemPrompt(config);
   let feedback = '';
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const stream = anthropic.beta.messages.stream({
-      model: MODEL,
-      max_tokens: 64000,
-      thinking: { type: 'adaptive' },
-      output_config: { effort: 'medium' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system,
-      messages: [
-        {
-          role: 'user',
-          content: `File: ${rel}\n\n<source>\n${source}\n</source>${feedback}`,
-        },
-      ],
-    });
-    const message = await stream.finalMessage();
-
-    if (message.stop_reason === 'refusal') throw new Error(`${rel}: the model declined to translate this file`);
-    if (message.stop_reason === 'max_tokens') throw new Error(`${rel}: the translation was cut off at max_tokens`);
-
-    const text = message.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+    const result = await runClaude(`File: ${rel}\n\n<source>\n${source}\n</source>${feedback}`, config);
+    const text = String(result.result || '');
     const match = text.match(/<translation>\n?([\s\S]*?)\n?<\/translation>/);
     const translated = match ? match[1].replace(/\s*$/, '\n') : '';
     const problems = match ? checkTranslation(source, translated, config) : ['the answer had no <translation> block'];

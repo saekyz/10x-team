@@ -3,7 +3,7 @@
  *
  * 1. Unit-checks the structure guard that rejects bad translations.
  * 2. Copies the repo to a temp folder, generates every locale with --fake
- *    (no API calls: it only swaps the fixed headings), and runs both
+ *    (no Claude calls: it only swaps the fixed headings), and runs both
  *    validators there, so a change to a skill or to the validator that
  *    would break the generated plugin fails here first.
  *
@@ -118,7 +118,7 @@ async function main() {
       plugin.version = '9.9.9';
       fs.writeFileSync(pluginPath, JSON.stringify(plugin, null, 2));
       assert.throws(() => run('tests/check-versions.js'));
-      // ...and --manifests-only (no API key) brings everything back in line,
+      // ...and --manifests-only (no login) brings everything back in line,
       // apart from the other platform manifests a release bumps by hand.
       run('scripts/i18n/translate.mjs', '--manifests-only');
       const out = (() => { try { return run('tests/check-versions.js').toString(); } catch (e) { return e.stdout.toString(); } })();

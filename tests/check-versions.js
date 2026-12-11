@@ -82,7 +82,7 @@ for (const e of entries) {
 if (versions.length > 1) {
   console.log(`\n✗ Manifest versions do not match: ${versions.join(', ')}`);
   console.log('  After bumping the version, run `node scripts/i18n/translate.mjs --manifests-only`');
-  console.log('  to sync the translated plugins (no API key needed).');
+  console.log('  to sync the translated plugins (no Claude login needed).');
   errors++;
 }
 
