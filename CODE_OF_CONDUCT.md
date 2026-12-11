@@ -26,7 +26,7 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer at mustafamustafa9891@gmail.com.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer, [@saekyz](https://github.com/saekyz), through a GitHub issue on this repository or a private message on GitHub.
 
 All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
 

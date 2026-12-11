@@ -6,7 +6,7 @@
 
 ## Context
 
-The 10x-Team plugin has 12 specialized skills (CTO, PM, Architect, etc.) and 1 orchestrator. Each skill runs in an isolated conversation — there is no shared memory between them.
+The Dev Agents plugin has 12 specialized skills (CTO, PM, Architect, etc.) and 1 orchestrator. Each skill runs in an isolated conversation — there is no shared memory between them.
 
 **The problem:** When `/cto` decides "Use Razorpay", and later `/sde` starts coding, the SDE has no idea what the CTO decided. Every role starts blind.
 
@@ -22,7 +22,7 @@ Use a **file-based project state system** with 3 structured files stored in the 
 ### State Files
 
 ```
-.10x/
+.dev-agents/
 ├── decisions.md        # What was decided, by whom, and why
 ├── status.md           # Current phase, task progress, blockers
 └── handoff.md          # Context passed from one role to the next
@@ -296,15 +296,15 @@ Every skill will have these instructions added:
 ## Project State Protocol
 
 ### Before You Start (EVERY time)
-1. Check if `.10x/` directory exists — if not, tell user to run `/init-project`
-2. Read `.10x/decisions.md` — understand what's been decided
-3. Read `.10x/status.md` — understand current phase and progress
-4. Read `.10x/handoff.md` — understand what the previous role passed to you
+1. Check if `.dev-agents/` directory exists — if not, tell user to run `/init-project`
+2. Read `.dev-agents/decisions.md` — understand what's been decided
+3. Read `.dev-agents/status.md` — understand current phase and progress
+4. Read `.dev-agents/handoff.md` — understand what the previous role passed to you
 
 ### Before You Finish (EVERY time)
-1. Write your decisions to `.10x/decisions.md` — append, never overwrite others
-2. Update `.10x/status.md` — mark your tasks done, update phase if transitioning
-3. Write handoff in `.10x/handoff.md` — context for the next role
+1. Write your decisions to `.dev-agents/decisions.md` — append, never overwrite others
+2. Update `.dev-agents/status.md` — mark your tasks done, update phase if transitioning
+3. Write handoff in `.dev-agents/handoff.md` — context for the next role
 4. Commit state files with message: "state([role]): [what changed]"
 ```
 
@@ -381,7 +381,7 @@ R = Reads decisions from that role
 
 ## Next Steps
 
-1. Create `/init-project` command that scaffolds `.10x/` directory
+1. Create `/init-project` command that scaffolds `.dev-agents/` directory
 2. Add Project State Protocol to all 13 skills
 3. Update orchestrator to manage state transitions across phases
 4. Update README with documentation

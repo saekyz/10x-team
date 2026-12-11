@@ -2,7 +2,7 @@
 <!-- Brief description -->
 
 ## Which Skill(s) Changed?
-<!-- e.g., /cto, /10x-team, new skill /data-engineer -->
+<!-- e.g., /cto, /dev-agents, new skill /data-engineer -->
 
 ## How to Test
 1. Install/reload the plugin: `/reload-plugins`
