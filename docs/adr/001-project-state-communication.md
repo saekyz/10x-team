@@ -22,7 +22,7 @@ Use a **file-based project state system** with 3 structured files stored in the 
 ### State Files
 
 ```
-.dev-agents/
+.agents/
 ├── decisions.md        # What was decided, by whom, and why
 ├── status.md           # Current phase, task progress, blockers
 └── handoff.md          # Context passed from one role to the next
@@ -296,15 +296,15 @@ Every skill will have these instructions added:
 ## Project State Protocol
 
 ### Before You Start (EVERY time)
-1. Check if `.dev-agents/` directory exists — if not, tell user to run `/init-project`
-2. Read `.dev-agents/decisions.md` — understand what's been decided
-3. Read `.dev-agents/status.md` — understand current phase and progress
-4. Read `.dev-agents/handoff.md` — understand what the previous role passed to you
+1. Check if `.agents/` directory exists — if not, tell user to run `/init-project`
+2. Read `.agents/decisions.md` — understand what's been decided
+3. Read `.agents/status.md` — understand current phase and progress
+4. Read `.agents/handoff.md` — understand what the previous role passed to you
 
 ### Before You Finish (EVERY time)
-1. Write your decisions to `.dev-agents/decisions.md` — append, never overwrite others
-2. Update `.dev-agents/status.md` — mark your tasks done, update phase if transitioning
-3. Write handoff in `.dev-agents/handoff.md` — context for the next role
+1. Write your decisions to `.agents/decisions.md` — append, never overwrite others
+2. Update `.agents/status.md` — mark your tasks done, update phase if transitioning
+3. Write handoff in `.agents/handoff.md` — context for the next role
 4. Commit state files with message: "state([role]): [what changed]"
 ```
 
@@ -381,7 +381,7 @@ R = Reads decisions from that role
 
 ## Next Steps
 
-1. Create `/init-project` command that scaffolds `.dev-agents/` directory
+1. Create `/init-project` command that scaffolds `.agents/` directory
 2. Add Project State Protocol to all 13 skills
 3. Update orchestrator to manage state transitions across phases
 4. Update README with documentation

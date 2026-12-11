@@ -259,13 +259,13 @@ function runTests() {
         'Should have "Before You Finish", "During Phase Transitions", or phase-gate checklists');
     });
 
-    test(`${skill}: state protocol references .dev-agents/ files`, () => {
-      assert(content.includes('.dev-agents/decisions/'),
-        'Should reference .dev-agents/decisions/ folder');
-      assert(content.includes('.dev-agents/status.md'),
-        'Should reference .dev-agents/status.md');
-      assert(content.includes('.dev-agents/handoff.md'),
-        'Should reference .dev-agents/handoff.md');
+    test(`${skill}: state protocol references .agents/ files`, () => {
+      assert(content.includes('.agents/decisions/'),
+        'Should reference .agents/decisions/ folder');
+      assert(content.includes('.agents/status.md'),
+        'Should reference .agents/status.md');
+      assert(content.includes('.agents/handoff.md'),
+        'Should reference .agents/handoff.md');
     });
   }
 

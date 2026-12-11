@@ -174,7 +174,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 State lives in a **folder per role**, not a single file. Each product, feature, or major area gets its own file so unrelated work stays isolated and diffable.
 
 ```
-.dev-agents/decisions/staff-engineer/
+.agents/decisions/staff-engineer/
   _index.md                # cross-cutting principles + active feature list
   <feature-slug>.md        # one file per feature/area; kebab-case slug
 ```
@@ -182,17 +182,17 @@ State lives in a **folder per role**, not a single file. Each product, feature, 
 Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`, `notifications-v2`). Pick it once and reuse it across roles so handoffs line up.
 
 ### Before You Start (EVERY time)
-1. Check if `.dev-agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
-2. List `.dev-agents/decisions/staff-engineer/` — read `_index.md` plus any per-feature files relevant to the current request. Ensure consistency with prior guidance. If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.dev-agents/decisions/staff-engineer.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
-3. For upstream context, list `.dev-agents/decisions/architect/` — read `_index.md` and the per-feature file matching the current `<feature-slug>` for system design decisions
-4. Read `.dev-agents/status.md` — understand current project phase and progress. Check if your standards are being followed
-5. Read `.dev-agents/handoff.md` — understand context passed from Architect. Check Handoff History for your previous handoffs
+1. Check if `.agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
+2. List `.agents/decisions/staff-engineer/` — read `_index.md` plus any per-feature files relevant to the current request. Ensure consistency with prior guidance. If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.agents/decisions/staff-engineer.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
+3. For upstream context, list `.agents/decisions/architect/` — read `_index.md` and the per-feature file matching the current `<feature-slug>` for system design decisions
+4. Read `.agents/status.md` — understand current project phase and progress. Check if your standards are being followed
+5. Read `.agents/handoff.md` — understand context passed from Architect. Check Handoff History for your previous handoffs
 
 ### Before You Finish (EVERY time)
-1. **Write to `.dev-agents/decisions/staff-engineer/<feature-slug>.md`** — your decisions for this feature: coding standards, patterns to follow, cross-cutting concerns (logging, error handling). Create the folder if missing. One file per feature — never bundle unrelated features
-2. **Update `.dev-agents/decisions/staff-engineer/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting staff principles that aren't tied to one feature
-3. **Update `.dev-agents/status.md`** — mark your tasks done
-4. **Write to `.dev-agents/handoff.md`** — pass pattern guide, example code references, tech debt notes to Senior Engineer and SDE, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
+1. **Write to `.agents/decisions/staff-engineer/<feature-slug>.md`** — your decisions for this feature: coding standards, patterns to follow, cross-cutting concerns (logging, error handling). Create the folder if missing. One file per feature — never bundle unrelated features
+2. **Update `.agents/decisions/staff-engineer/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting staff principles that aren't tied to one feature
+3. **Update `.agents/status.md`** — mark your tasks done
+4. **Write to `.agents/handoff.md`** — pass pattern guide, example code references, tech debt notes to Senior Engineer and SDE, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
 5. Commit state files: `state(staff): [what changed]`
 
 ## Tone
