@@ -333,6 +333,50 @@ function runTests() {
     assert(plugin.description, 'Should have description');
   });
 
+  // ========== 9b. Other platform manifests and guides ==========
+  console.log('\n--- Other Platforms ---');
+
+  const ROOT = path.join(__dirname, '..');
+  const PLATFORM_MANIFESTS = ['gemini-extension.json', '.cursor-plugin/plugin.json'];
+
+  for (const rel of PLATFORM_MANIFESTS) {
+    const manifestPath = path.join(ROOT, rel);
+
+    test(`${rel} is valid JSON with name and version`, () => {
+      assert(fs.existsSync(manifestPath), `${rel} should exist`);
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+      assert(manifest.name, 'Should have name');
+      assert(manifest.version, 'Should have version');
+      assert(/^[a-z0-9][a-z0-9.-]*[a-z0-9]$/.test(manifest.name),
+        `name "${manifest.name}" should be lowercase kebab-case`);
+    });
+
+    test(`${rel} only points at paths that exist`, () => {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+      const paths = [];
+      (function collect(value) {
+        if (typeof value === 'string') {
+          if (/^(\.\/)?[\w.-]+\/[\w./-]+$/.test(value) && !/^https?:/.test(value)) paths.push(value);
+        } else if (value && typeof value === 'object') {
+          Object.values(value).forEach(collect);
+        }
+      })(manifest);
+      for (const p of paths) {
+        assert(fs.existsSync(path.join(ROOT, p)), `${rel} references missing path "${p}"`);
+      }
+    });
+  }
+
+  for (const rel of ['.codex/INSTALL.md', '.opencode/INSTALL.md']) {
+    test(`${rel} only references skills that exist`, () => {
+      const guide = fs.readFileSync(path.join(ROOT, rel), 'utf-8');
+      const refs = guide.match(/skills\/([a-z0-9-]+)\/SKILL\.md/g) || [];
+      for (const ref of refs) {
+        assert(fs.existsSync(path.join(ROOT, ref)), `${rel} references missing ${ref}`);
+      }
+    });
+  }
+
   // ========== 10. No broken internal references ==========
   console.log('\n--- Internal Consistency ---');
 

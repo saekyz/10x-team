@@ -1,6 +1,9 @@
 {
-  "name": "10x-Team",
-  "version": "0.1.0",
-  "description": "10x-Team plugin for Cursor",
-  "hooks": "hooks/hooks-cursor.json"
+  "name": "dev-agents",
+  "version": "0.5.0",
+  "description": "Dev Agents: 12 engineering-team role skills plus an orchestrator for Cursor",
+  "homepage": "https://github.com/saekyz/10x-team",
+  "repository": "https://github.com/saekyz/10x-team",
+  "license": "MIT",
+  "keywords": ["skills", "dev-agents", "product", "ai"]
 }

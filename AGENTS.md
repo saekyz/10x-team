@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Claude Code, Cursor, Copilot, Codex, etc.) contributing to **Dev Agents**, a Claude Code plugin that ships 12 role-based skills (CTO, Architect, SRE, Security, etc.) plus an orchestrator.
+Guidance for AI coding agents (Claude Code, Cursor, Copilot, Codex, etc.) contributing to **Dev Agents**, a Claude Code plugin (also packaged for Cursor, Gemini CLI, Codex and OpenCode) that ships 12 role-based skills (CTO, Architect, SRE, Security, etc.) plus an orchestrator.
 
 ## What this repo is
 
@@ -13,12 +13,15 @@ Treat `SKILL.md` files as the product. Prose quality, structure, and adherence t
 ```
 skills/<role>/SKILL.md    # the 12 role skills + the /dev-agents orchestrator
 commands/                 # slash-command definitions (e.g. init-project.md)
-agents/                   # agent definitions
 tests/validate-skills.test.js   # structural validator — run before committing skill changes
 docs/adr/                 # architecture decision records
-personalDocs/             # author notes; do not modify unless asked
 .claude-plugin/           # plugin + marketplace manifest (only touch when releasing)
+.cursor-plugin/           # Cursor plugin manifest (discovers skills/ and commands/)
+gemini-extension.json     # Gemini CLI extension manifest (discovers skills/)
+.codex/ .opencode/        # install guides for Codex and OpenCode
 ```
+
+A local `personalDocs/` folder for author notes is gitignored and never committed.
 
 State written at runtime by the skills themselves lives under `.dev-agents/` in the *consuming* project, not in this repo. Do not create `.dev-agents/` here.
 
@@ -63,9 +66,8 @@ node tests/validate-skills.test.js
 ## Out of scope without explicit request
 
 - Adding new roles / skills
-- Restructuring `.claude-plugin/` manifests or bumping versions
+- Restructuring `.claude-plugin/` manifests or bumping versions (keep every manifest on the same version)
 - Touching `LICENSE`, `PRIVACY.md`, `CODE_OF_CONDUCT.md`
-- Editing `personalDocs/`
 - Introducing any runtime dependency
 
 ## When in doubt

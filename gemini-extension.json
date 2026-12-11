@@ -1,9 +1,5 @@
 {
-  "name": "10x-Team",
-  "version": "0.1.0",
-  "description": "10x-Team extension for Gemini CLI",
-  "skills_dir": "skills",
-  "hooks": {
-    "session_start": "hooks/session-start"
-  }
+  "name": "dev-agents",
+  "version": "0.5.0",
+  "description": "Dev Agents: 12 engineering-team role skills plus an orchestrator for Gemini CLI"
 }
