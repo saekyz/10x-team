@@ -1,0 +1,20 @@
+{
+  "name": "dev-agents-pt-br",
+  "version": "0.5.0",
+  "description": "Dev Agents em português do Brasil: um plugin de skills para o Claude Code que te dá um time de engenharia completo (CTO, Arquiteto, SRE, Segurança, DBA e mais) para construir aplicações reais",
+  "author": {
+    "name": "saekyz",
+    "url": "https://github.com/saekyz"
+  },
+  "homepage": "https://github.com/saekyz/dev-agents",
+  "repository": "https://github.com/saekyz/dev-agents",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "dev-agents",
+    "engineering-team",
+    "product",
+    "ai",
+    "pt-br"
+  ]
+}
