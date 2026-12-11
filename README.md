@@ -14,6 +14,16 @@ From within Claude Code:
 /reload-plugins
 ```
 
+### Português (pt-BR)
+
+A Brazilian Portuguese version of the plugin is published in the same marketplace as `dev-agents-pt-br`. After adding the marketplace as shown above:
+
+```
+/plugin install dev-agents-pt-br@dev-agents-marketplace
+```
+
+Install only one of the two. Skill and command names stay in English (`/dev-agents`, `/cto`, `/init-project`) in both versions. The pt-BR files in [`pt-BR/`](pt-BR/) are generated from the English source by CI; see [ADR-002](docs/adr/002-generated-translations.md).
+
 ### Upgrading from 10x-Team
 
 This plugin used to be called **10x-Team**. If you installed it under the old name, remove it and install `dev-agents` as shown above. Projects that already have a `.10x/` state folder can keep their history by renaming it: `mv .10x .agents` (or `mv .dev-agents .agents` if you used v0.5.0).
@@ -135,8 +145,13 @@ dev-agents/
 │   └── engineering-manager/SKILL.md
 ├── commands/
 │   └── init-project.md          # Initialize .agents/ project state
+├── pt-BR/                       # Generated pt-BR plugin (do not edit by hand)
+├── i18n/pt-BR/config.json       # Fixed headings and terms for the pt-BR translation
+├── scripts/i18n/                # Translation generator (CI only)
 ├── tests/
-│   └── validate-skills.test.js  # Skill structure validation
+│   ├── validate-skills.test.js  # Skill structure validation (English + translations)
+│   ├── check-versions.js        # All manifests on the same version
+│   └── i18n-pipeline.test.js    # Offline test of the translation pipeline
 └── docs/
     └── adr/                     # Architecture decision records
 ```
