@@ -10,6 +10,12 @@
       "source": "./",
       "description": "Dev Agents: a Claude Code skills plugin that gives you a full engineering team to build real-world applications",
       "version": "0.5.0"
+    },
+    {
+      "name": "dev-agents-pt-br",
+      "source": "./pt-BR",
+      "description": "Dev Agents em português do Brasil (tradução gerada automaticamente da versão em inglês)",
+      "version": "0.5.0"
     }
   ]
 }
