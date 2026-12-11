@@ -9,7 +9,7 @@ One developer. A full team's coverage.
 From within Claude Code:
 
 ```
-/plugin marketplace add saekyz/10x-team
+/plugin marketplace add saekyz/dev-agents
 /plugin install dev-agents@dev-agents-marketplace
 /reload-plugins
 ```
@@ -115,7 +115,7 @@ Every role reads its dependencies before acting and writes its decisions after c
 ## Project Structure
 
 ```
-10x-team/
+dev-agents/
 ├── .claude-plugin/
 │   ├── plugin.json              # Plugin manifest
 │   └── marketplace.json         # Marketplace registry
@@ -217,7 +217,7 @@ node tests/validate-skills.test.js
 
 ### Reporting Issues
 
-Found a bug or have an idea? [Open an issue](https://github.com/saekyz/10x-team/issues).
+Found a bug or have an idea? [Open an issue](https://github.com/saekyz/dev-agents/issues).
 
 ## License
 
