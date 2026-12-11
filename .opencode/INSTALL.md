@@ -1,15 +1,38 @@
-# 10x-Team — OpenCode Installation
+# Dev Agents — OpenCode Installation
+
+OpenCode loads [Agent Skills](https://opencode.ai/docs/skills) from `~/.config/opencode/skills/` (global) and `.opencode/skills/` (per project). It also reads `~/.claude/skills/`, `.claude/skills/` and `.agents/skills/`. Dev Agents ships its skills in `skills/`, so installing means making those folders visible to OpenCode.
 
 ## Prerequisites
 
-- [OpenCode](https://github.com/opencode-ai/opencode) installed and configured
+- [OpenCode](https://opencode.ai) installed and configured
+- `git`
 
-## Installation
+## Install for all your projects
 
-1. Clone or copy this plugin into your project directory
-2. Run OpenCode from the project root — it will automatically detect the `.opencode/` directory
-3. Skills from `skills/` will be available during your session
+```bash
+git clone https://github.com/saekyz/10x-team.git ~/.dev-agents
+mkdir -p ~/.config/opencode/skills
+for s in ~/.dev-agents/skills/*/; do ln -sfn "$s" ~/.config/opencode/skills/"$(basename "$s")"; done
+```
+
+## Install for one project
+
+Run from the root of the project that should use the skills:
+
+```bash
+git clone https://github.com/saekyz/10x-team.git /tmp/dev-agents
+mkdir -p .opencode/skills
+cp -R /tmp/dev-agents/skills/* .opencode/skills/
+```
 
 ## Usage
 
-The plugin's skills are injected on session start. See `skills/using-10x-team/SKILL.md` for a list of available skills.
+Start with the orchestrator skill, `10x-team` (`skills/10x-team/SKILL.md`). It runs the full flow and switches between the 12 role skills (`cto`, `product-manager`, `principal-architect`, `staff-engineer`, `engineering-manager`, `senior-engineer`, `sde`, `dba`, `security-engineer`, `qa-engineer`, `devops-engineer`, `sre`). You can also call any role skill directly.
+
+## Update
+
+```bash
+git -C ~/.dev-agents pull
+```
+
+The symlinked install picks up changes automatically. For a per-project copy, repeat the copy step.
