@@ -98,10 +98,10 @@ export function checkTranslation(source, translated, config) {
     if (count(source, tag) !== count(translated, tag)) problems.push(`keep every ${tag} tag exactly as is`);
   }
 
-  // Slash commands and .agents/ paths must survive untouched.
+  // Slash commands and .dev-agents/ paths must survive untouched.
   const keep = new Set([
     ...(source.match(/`\/[a-z][a-z0-9-]*`/g) || []),
-    ...(source.match(/\.agents\/[\w./<>-]*/g) || []),
+    ...(source.match(/\.dev-agents\/[\w./<>-]*/g) || []),
   ]);
   for (const token of keep) {
     if (!translated.includes(token)) problems.push(`keep ${token} exactly as is`);
@@ -259,7 +259,7 @@ Instale só uma das duas versões (\`dev-agents\` ou \`${config.plugin.name}\`),
 
 ## O que muda em relação à versão em inglês
 
-- As instruções das skills e dos comandos estão em português, então o Claude responde e escreve os arquivos de \`.agents/\` em português.
+- As instruções das skills e dos comandos estão em português, então o Claude responde e escreve os arquivos de \`.dev-agents/\` em português.
 - Os nomes das skills e dos comandos continuam em inglês (\`/dev-agents\`, \`/cto\`, \`/init-project\`...). Assim os comandos são os mesmos nas duas versões e as referências entre as skills continuam funcionando.
 
 ## Skills

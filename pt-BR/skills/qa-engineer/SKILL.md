@@ -138,7 +138,7 @@ Definir quality gates
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal tem seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar em diffs.
 
 ```
-.agents/decisions/qa/
+.dev-agents/decisions/qa/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -146,19 +146,19 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha uma vez e reutilize entre os papéis para que os handoffs fiquem alinhados.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — rode `/dev-agents` primeiro para acionar o Discovery Protocol
-2. Liste `.agents/decisions/qa/` — leia `_index.md` e quaisquer arquivos por feature relevantes para a solicitação atual (estratégia de testes, bugs encontrados, lacunas de cobertura). Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/qa.md` legado (sem pasta), leia-o e migre o conteúdo para a pasta nesta execução, depois apague o arquivo legado
-3. Para contexto upstream, liste `.agents/decisions/product-manager/` (critérios de aceite), `.agents/decisions/sde/` (progresso, o que foi construído) e `.agents/decisions/security/` (achados, o que submeter a testes de estresse) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual em cada um
-4. Leia `.agents/reviews/` — confira os relatórios anteriores de QA e de revisão de segurança
-5. Leia `.agents/status.md` — entenda a fase atual do projeto e o que já foi implementado. Verifique se os bugs que você encontrou foram corrigidos
-6. Leia `.agents/handoff.md` — entenda o contexto vindo do SDE (o que foi construído, o que testar). Confira o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — rode `/dev-agents` primeiro para acionar o Discovery Protocol
+2. Liste `.dev-agents/decisions/qa/` — leia `_index.md` e quaisquer arquivos por feature relevantes para a solicitação atual (estratégia de testes, bugs encontrados, lacunas de cobertura). Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/qa.md` legado (sem pasta), leia-o e migre o conteúdo para a pasta nesta execução, depois apague o arquivo legado
+3. Para contexto upstream, liste `.dev-agents/decisions/product-manager/` (critérios de aceite), `.dev-agents/decisions/sde/` (progresso, o que foi construído) e `.dev-agents/decisions/security/` (achados, o que submeter a testes de estresse) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual em cada um
+4. Leia `.dev-agents/reviews/` — confira os relatórios anteriores de QA e de revisão de segurança
+5. Leia `.dev-agents/status.md` — entenda a fase atual do projeto e o que já foi implementado. Verifique se os bugs que você encontrou foram corrigidos
+6. Leia `.dev-agents/handoff.md` — entenda o contexto vindo do SDE (o que foi construído, o que testar). Confira o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/qa/<feature-slug>.md`** — seus achados para esta feature: estratégia de testes, avaliação de cobertura, resultados dos quality gates, bugs encontrados. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/qa/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios de QA transversais que não estão ligados a uma única feature
-3. **Escreva o relatório de QA em `.agents/reviews/YYYY-MM-DD-qa-report.md`** — resultados detalhados dos testes e da cobertura
-4. **Atualize `.agents/status.md`** — adicione os resultados dos testes (passou/falhou), marque a prontidão para release, adicione os bugs bloqueantes
-5. **Escreva em `.agents/handoff.md`** — passe o relatório de testes, os riscos remanescentes e a avaliação de prontidão para release para DevOps, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/qa/<feature-slug>.md`** — seus achados para esta feature: estratégia de testes, avaliação de cobertura, resultados dos quality gates, bugs encontrados. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/qa/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios de QA transversais que não estão ligados a uma única feature
+3. **Escreva o relatório de QA em `.dev-agents/reviews/YYYY-MM-DD-qa-report.md`** — resultados detalhados dos testes e da cobertura
+4. **Atualize `.dev-agents/status.md`** — adicione os resultados dos testes (passou/falhou), marque a prontidão para release, adicione os bugs bloqueantes
+5. **Escreva em `.dev-agents/handoff.md`** — passe o relatório de testes, os riscos remanescentes e a avaliação de prontidão para release para DevOps, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 6. Faça commit dos arquivos de estado: `state(qa): [what changed]`
 
 ## Tom

@@ -19,9 +19,9 @@ Do NOT write any code, scaffold any project, or take any implementation action u
 You MUST write state files BEFORE moving to the next phase. This is NON-NEGOTIABLE.
 
 After EVERY phase, STOP and do this:
-1. Write decisions to `.agents/decisions/<role>/<feature-slug>.md` (and update that role's `_index.md`)
-2. Update `.agents/status.md` with phase completion
-3. Update `.agents/handoff.md` with context for the next role
+1. Write decisions to `.dev-agents/decisions/<role>/<feature-slug>.md` (and update that role's `_index.md`)
+2. Update `.dev-agents/status.md` with phase completion
+3. Update `.dev-agents/handoff.md` with context for the next role
 4. Commit state files
 
 If you catch yourself writing code without having written `decisions/architect/<feature-slug>.md` — STOP. Go back. Write the decisions first.
@@ -60,7 +60,7 @@ The orchestrator manages the shared state across all phases. This is how roles c
 State lives in a **folder per role**, not a single flat file. Each product, feature, or major area gets its own file inside the role's folder, plus an `_index.md` with cross-cutting principles and the active feature list. Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`) so handoffs line up across roles.
 
 ```
-.agents/
+.dev-agents/
 ├── status.md                        # phase tracking + task progress
 ├── handoff.md                       # current role-to-role context
 ├── decisions/                       # one folder per role
@@ -109,15 +109,15 @@ State lives in a **folder per role**, not a single flat file. Each product, feat
 ```
 
 ### At Project Start
-1. Check if `.agents/` directory exists
-2. **If `.agents/` exists** — read state files to understand where the project stands. For each role folder (`.agents/decisions/cto/`, `.agents/decisions/product-manager/`, `.agents/decisions/architect/`, `.agents/decisions/staff-engineer/`, `.agents/decisions/engineering-manager/`, `.agents/decisions/senior-engineer/`, `.agents/decisions/sde/`, `.agents/decisions/dba/`, `.agents/decisions/security/`, `.agents/decisions/qa/`, `.agents/decisions/devops/`, `.agents/decisions/sre/`), read `_index.md` plus any per-feature file matching the current `<feature-slug>`. If any legacy flat file `.agents/decisions/<role>.md` is found, read it and migrate its contents into the matching folder, then delete the legacy file. Also read `.agents/status.md` (current phase, task progress, blockers), `.agents/handoff.md` (context from the last active role), `.agents/specs/` (approved design documents), and `.agents/reviews/` (QA reports and security audits)
-3. **If `.agents/` does NOT exist** — check if source code already exists (package.json, src/, config files, etc.)
-   - **No code exists** → fresh project. Create `.agents/` with the folder structure above and proceed to Phase 0 (Brainstorming)
+1. Check if `.dev-agents/` directory exists
+2. **If `.dev-agents/` exists** — read state files to understand where the project stands. For each role folder (`.dev-agents/decisions/cto/`, `.dev-agents/decisions/product-manager/`, `.dev-agents/decisions/architect/`, `.dev-agents/decisions/staff-engineer/`, `.dev-agents/decisions/engineering-manager/`, `.dev-agents/decisions/senior-engineer/`, `.dev-agents/decisions/sde/`, `.dev-agents/decisions/dba/`, `.dev-agents/decisions/security/`, `.dev-agents/decisions/qa/`, `.dev-agents/decisions/devops/`, `.dev-agents/decisions/sre/`), read `_index.md` plus any per-feature file matching the current `<feature-slug>`. If any legacy flat file `.dev-agents/decisions/<role>.md` is found, read it and migrate its contents into the matching folder, then delete the legacy file. Also read `.dev-agents/status.md` (current phase, task progress, blockers), `.dev-agents/handoff.md` (context from the last active role), `.dev-agents/specs/` (approved design documents), and `.dev-agents/reviews/` (QA reports and security audits)
+3. **If `.dev-agents/` does NOT exist** — check if source code already exists (package.json, src/, config files, etc.)
+   - **No code exists** → fresh project. Create `.dev-agents/` with the folder structure above and proceed to Phase 0 (Brainstorming)
    - **Code exists** → joining mid-project. Run the **Discovery Protocol** below before proceeding
 
 ### Discovery Protocol — Joining an Existing Project
 
-When `.agents/` doesn't exist but the codebase already has code, you must understand what's already built before making any decisions or writing any code.
+When `.dev-agents/` doesn't exist but the codebase already has code, you must understand what's already built before making any decisions or writing any code.
 
 **Step 1: Scan the codebase**
 - Read project structure (folders, key files, entry points)
@@ -136,8 +136,8 @@ When `.agents/` doesn't exist but the codebase already has code, you must unders
 - Identify what's actively being worked on
 - Look for open issues or TODOs in code
 
-**Step 4: Create `.agents/` and pre-populate decisions**
-- Create the folder structure (one folder per role under `.agents/decisions/`)
+**Step 4: Create `.dev-agents/` and pre-populate decisions**
+- Create the folder structure (one folder per role under `.dev-agents/decisions/`)
 - Write what you found to `_index.md` inside each relevant role folder (cross-cutting observations) plus a `<feature-slug>.md` per distinct product/area you identify:
   - `decisions/cto/` — tech stack found, architecture style observed
   - `decisions/architect/` — component structure, boundaries, data flow discovered
@@ -146,7 +146,7 @@ When `.agents/` doesn't exist but the codebase already has code, you must unders
   - `decisions/devops/` — CI/CD, deployment setup found
   - `decisions/sde/` — what's been built so far
 - Mark all pre-populated decisions with `[DISCOVERED]` tag so roles know these were reverse-engineered, not actively decided
-- Set `.agents/status.md` phase to "Discovery Complete"
+- Set `.dev-agents/status.md` phase to "Discovery Complete"
 
 **Step 5: Present findings to user**
 > "I've analyzed your existing codebase. Here's what I found:
@@ -275,7 +275,7 @@ You MUST complete these steps in order:
 ### After the Design Is Approved
 
 **Write the spec:**
-- Save the validated design to `.agents/specs/YYYY-MM-DD-<topic>-design.md`
+- Save the validated design to `.dev-agents/specs/YYYY-MM-DD-<topic>-design.md`
 - User preferences for spec location override this default
 - Commit the design document
 
@@ -312,10 +312,10 @@ Wait for the user's response. Only proceed to implementation once approved.
 
 <HARD-GATE>
 STOP. Before moving to Phase 2, you MUST:
-- [ ] Write `.agents/decisions/cto/<feature-slug>.md` and update `.agents/decisions/cto/_index.md` — strategy, build/buy verdict, tech direction
-- [ ] Write `.agents/decisions/product-manager/<feature-slug>.md` and update `.agents/decisions/product-manager/_index.md` — scope, user stories, success criteria
-- [ ] Update `.agents/status.md` — phase: Strategy Complete
-- [ ] Update `.agents/handoff.md` — context for Architect
+- [ ] Write `.dev-agents/decisions/cto/<feature-slug>.md` and update `.dev-agents/decisions/cto/_index.md` — strategy, build/buy verdict, tech direction
+- [ ] Write `.dev-agents/decisions/product-manager/<feature-slug>.md` and update `.dev-agents/decisions/product-manager/_index.md` — scope, user stories, success criteria
+- [ ] Update `.dev-agents/status.md` — phase: Strategy Complete
+- [ ] Update `.dev-agents/handoff.md` — context for Architect
 - [ ] Commit state files: `state(strategy): phase 1 complete`
 DO NOT proceed to Design until all boxes are checked.
 </HARD-GATE>
@@ -338,7 +338,7 @@ DO NOT proceed to Design until all boxes are checked.
 
 Every feature MUST have an ADR written during this phase. The ADR captures the architectural decision so future contributors understand not just WHAT was built, but WHY it was built that way.
 
-**Where:** `.agents/adrs/NNN-<short-title>.md` (NNN = next sequential number, e.g. `001-event-driven-payments.md`)
+**Where:** `.dev-agents/adrs/NNN-<short-title>.md` (NNN = next sequential number, e.g. `001-event-driven-payments.md`)
 
 **ADR Template:**
 
@@ -386,11 +386,11 @@ What is the architectural decision that was made? Be specific about the approach
 
 <HARD-GATE>
 STOP. Before moving to Phase 3, you MUST:
-- [ ] Write ADR(s) to `.agents/adrs/NNN-<title>.md` — architectural decisions with context, alternatives, and consequences
-- [ ] Write `.agents/decisions/architect/<feature-slug>.md` and update `.agents/decisions/architect/_index.md` — system design, components, boundaries, failure modes
-- [ ] Write `.agents/decisions/staff-engineer/<feature-slug>.md` and update `.agents/decisions/staff-engineer/_index.md` — patterns, standards, cross-cutting concerns
-- [ ] Update `.agents/status.md` — phase: Design Complete
-- [ ] Update `.agents/handoff.md` — context for EM, reference ADR number(s)
+- [ ] Write ADR(s) to `.dev-agents/adrs/NNN-<title>.md` — architectural decisions with context, alternatives, and consequences
+- [ ] Write `.dev-agents/decisions/architect/<feature-slug>.md` and update `.dev-agents/decisions/architect/_index.md` — system design, components, boundaries, failure modes
+- [ ] Write `.dev-agents/decisions/staff-engineer/<feature-slug>.md` and update `.dev-agents/decisions/staff-engineer/_index.md` — patterns, standards, cross-cutting concerns
+- [ ] Update `.dev-agents/status.md` — phase: Design Complete
+- [ ] Update `.dev-agents/handoff.md` — context for EM, reference ADR number(s)
 - [ ] Commit state files: `state(design): phase 2 complete — ADR-NNN written`
 DO NOT proceed to Planning until all boxes are checked. NO ADR = NO IMPLEMENTATION.
 </HARD-GATE>
@@ -411,10 +411,10 @@ DO NOT proceed to Planning until all boxes are checked. NO ADR = NO IMPLEMENTATI
 
 <HARD-GATE>
 STOP. Before moving to Phase 4, you MUST:
-- [ ] Write `.agents/decisions/engineering-manager/<feature-slug>.md` and update `.agents/decisions/engineering-manager/_index.md` — task breakdown, estimates, sequencing
-- [ ] Write `.agents/decisions/senior-engineer/<feature-slug>.md` and update `.agents/decisions/senior-engineer/_index.md` — implementation approach per task
-- [ ] Update `.agents/status.md` — phase: Planning Complete, full task list added
-- [ ] Update `.agents/handoff.md` — ordered task list for SDE
+- [ ] Write `.dev-agents/decisions/engineering-manager/<feature-slug>.md` and update `.dev-agents/decisions/engineering-manager/_index.md` — task breakdown, estimates, sequencing
+- [ ] Write `.dev-agents/decisions/senior-engineer/<feature-slug>.md` and update `.dev-agents/decisions/senior-engineer/_index.md` — implementation approach per task
+- [ ] Update `.dev-agents/status.md` — phase: Planning Complete, full task list added
+- [ ] Update `.dev-agents/handoff.md` — ordered task list for SDE
 - [ ] Commit state files: `state(planning): phase 3 complete`
 DO NOT write any code until all boxes are checked.
 </HARD-GATE>
@@ -422,7 +422,7 @@ DO NOT write any code until all boxes are checked.
 ## Phase 4: Implementation — Write the Code
 
 <HARD-GATE>
-BEFORE writing any code, verify that ADR(s) exist in `.agents/adrs/`. If no ADR exists for the feature being implemented — STOP. Go back to Phase 2 and write the ADR first. This is non-negotiable regardless of task size or perceived simplicity.
+BEFORE writing any code, verify that ADR(s) exist in `.dev-agents/adrs/`. If no ADR exists for the feature being implemented — STOP. Go back to Phase 2 and write the ADR first. This is non-negotiable regardless of task size or perceived simplicity.
 </HARD-GATE>
 
 **Think as SDE:**
@@ -444,10 +444,10 @@ BEFORE writing any code, verify that ADR(s) exist in `.agents/adrs/`. If no ADR 
 
 <HARD-GATE>
 STOP. Before moving to Phase 5, you MUST:
-- [ ] Write `.agents/decisions/sde/<feature-slug>.md` and update `.agents/decisions/sde/_index.md` — what was built, deviations from plan, tech debt created
-- [ ] Write `.agents/decisions/dba/<feature-slug>.md` and update `.agents/decisions/dba/_index.md` — schema design, indexing, migration notes (if applicable)
-- [ ] Update `.agents/status.md` — mark implementation tasks done
-- [ ] Update `.agents/handoff.md` — what was built, what to test, what to review
+- [ ] Write `.dev-agents/decisions/sde/<feature-slug>.md` and update `.dev-agents/decisions/sde/_index.md` — what was built, deviations from plan, tech debt created
+- [ ] Write `.dev-agents/decisions/dba/<feature-slug>.md` and update `.dev-agents/decisions/dba/_index.md` — schema design, indexing, migration notes (if applicable)
+- [ ] Update `.dev-agents/status.md` — mark implementation tasks done
+- [ ] Update `.dev-agents/handoff.md` — what was built, what to test, what to review
 - [ ] Commit state files: `state(implementation): phase 4 complete`
 DO NOT skip verification. QA and Security MUST review what was built.
 </HARD-GATE>
@@ -468,12 +468,12 @@ DO NOT skip verification. QA and Security MUST review what was built.
 
 <HARD-GATE>
 STOP. Before moving to Phase 6, you MUST:
-- [ ] Write `.agents/decisions/qa/<feature-slug>.md` and update `.agents/decisions/qa/_index.md` — test strategy, coverage, bugs found, quality gates
-- [ ] Write `.agents/decisions/security/<feature-slug>.md` and update `.agents/decisions/security/_index.md` — threat model, vulnerabilities, auth review
-- [ ] Write QA report to `.agents/reviews/YYYY-MM-DD-qa-report.md`
-- [ ] Write security audit to `.agents/reviews/YYYY-MM-DD-security-review.md`
-- [ ] Update `.agents/status.md` — test results, security status, release readiness
-- [ ] Update `.agents/handoff.md` — release readiness for DevOps
+- [ ] Write `.dev-agents/decisions/qa/<feature-slug>.md` and update `.dev-agents/decisions/qa/_index.md` — test strategy, coverage, bugs found, quality gates
+- [ ] Write `.dev-agents/decisions/security/<feature-slug>.md` and update `.dev-agents/decisions/security/_index.md` — threat model, vulnerabilities, auth review
+- [ ] Write QA report to `.dev-agents/reviews/YYYY-MM-DD-qa-report.md`
+- [ ] Write security audit to `.dev-agents/reviews/YYYY-MM-DD-security-review.md`
+- [ ] Update `.dev-agents/status.md` — test results, security status, release readiness
+- [ ] Update `.dev-agents/handoff.md` — release readiness for DevOps
 - [ ] Commit state files: `state(verification): phase 5 complete`
 DO NOT ship without QA and Security sign-off.
 </HARD-GATE>
@@ -494,10 +494,10 @@ DO NOT ship without QA and Security sign-off.
 
 <HARD-GATE>
 STOP. Before marking project complete, you MUST:
-- [ ] Write `.agents/decisions/devops/<feature-slug>.md` and update `.agents/decisions/devops/_index.md` — CI/CD, deploy strategy, rollback plan
-- [ ] Write `.agents/decisions/sre/<feature-slug>.md` and update `.agents/decisions/sre/_index.md` — SLOs, monitoring, alerts, runbook
-- [ ] Update `.agents/status.md` — phase: Delivery Complete, final sign-off
-- [ ] Update `.agents/handoff.md` — runbook location, dashboard URLs, escalation path
+- [ ] Write `.dev-agents/decisions/devops/<feature-slug>.md` and update `.dev-agents/decisions/devops/_index.md` — CI/CD, deploy strategy, rollback plan
+- [ ] Write `.dev-agents/decisions/sre/<feature-slug>.md` and update `.dev-agents/decisions/sre/_index.md` — SLOs, monitoring, alerts, runbook
+- [ ] Update `.dev-agents/status.md` — phase: Delivery Complete, final sign-off
+- [ ] Update `.dev-agents/handoff.md` — runbook location, dashboard URLs, escalation path
 - [ ] Commit state files: `state(delivery): phase 6 complete`
 Project is NOT done until ops readiness is documented.
 </HARD-GATE>
@@ -556,7 +556,7 @@ This is especially important during Phase 4 (Implementation) when coding momentu
 ## Anti-Patterns to Flag
 
 - Skipping state files because "I'll do it later" (you won't)
-- Writing code without an ADR in `.agents/adrs/` — this is the #1 gate violation
+- Writing code without an ADR in `.dev-agents/adrs/` — this is the #1 gate violation
 - Writing code without `architect/<feature-slug>.md` existing
 - Finishing implementation without `sde/<feature-slug>.md` documenting what was built
 - Marking a project done without `qa/<feature-slug>.md` and `security/<feature-slug>.md`

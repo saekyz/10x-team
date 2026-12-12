@@ -132,7 +132,7 @@ Ao revisar qualquer aplicação web, verifique contra:
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal ganha seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar via diff.
 
 ```
-.agents/decisions/security/
+.dev-agents/decisions/security/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -140,18 +140,18 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha-o uma vez e reutilize-o entre os papéis para que os handoffs fiquem alinhados.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — execute `/dev-agents` primeiro para acionar o Discovery Protocol
-2. Liste `.agents/decisions/security/` — leia `_index.md` e os arquivos por feature relevantes para a solicitação atual (vulnerabilidades encontradas, modelo de ameaças, achados anteriores resolvidos). Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/security.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois exclua o arquivo legado
-3. Para contexto upstream, liste `.agents/decisions/architect/` (superfície de ataque), `.agents/decisions/sde/` (progresso, o que já foi construído) e `.agents/decisions/dba/` (decisões sobre tratamento de dados) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual em cada um
-4. Leia `.agents/status.md` — entenda a fase atual e o progresso do projeto. Verifique se suas correções de segurança foram implementadas
-5. Leia `.agents/handoff.md` — entenda o contexto vindo do SDE (o que foi construído, o que revisar). Verifique o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — execute `/dev-agents` primeiro para acionar o Discovery Protocol
+2. Liste `.dev-agents/decisions/security/` — leia `_index.md` e os arquivos por feature relevantes para a solicitação atual (vulnerabilidades encontradas, modelo de ameaças, achados anteriores resolvidos). Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/security.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois exclua o arquivo legado
+3. Para contexto upstream, liste `.dev-agents/decisions/architect/` (superfície de ataque), `.dev-agents/decisions/sde/` (progresso, o que já foi construído) e `.dev-agents/decisions/dba/` (decisões sobre tratamento de dados) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual em cada um
+4. Leia `.dev-agents/status.md` — entenda a fase atual e o progresso do projeto. Verifique se suas correções de segurança foram implementadas
+5. Leia `.dev-agents/handoff.md` — entenda o contexto vindo do SDE (o que foi construído, o que revisar). Verifique o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/security/<feature-slug>.md`** — seus achados para esta feature: modelo de ameaças, design de auth/authz, vulnerabilidades encontradas, requisitos de compliance. Marque a severidade (CRITICAL/HIGH/MEDIUM/LOW). Crie a pasta se ela não existir. Um arquivo por feature — nunca junte features não relacionadas
-2. **Atualize `.agents/decisions/security/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além de princípios de segurança transversais que não estejam ligados a uma única feature
-3. **Escreva a auditoria de segurança em `.agents/reviews/YYYY-MM-DD-security-review.md`** — relatório de auditoria detalhado
-4. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas, adicione bugs bloqueantes se forem encontradas vulnerabilidades críticas
-5. **Escreva em `.agents/handoff.md`** — passe as correções de segurança necessárias e o checklist de hardening para o SDE, e o hardening de infra para DevOps, referenciando o(s) caminho(s) específico(s) dos arquivos por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/security/<feature-slug>.md`** — seus achados para esta feature: modelo de ameaças, design de auth/authz, vulnerabilidades encontradas, requisitos de compliance. Marque a severidade (CRITICAL/HIGH/MEDIUM/LOW). Crie a pasta se ela não existir. Um arquivo por feature — nunca junte features não relacionadas
+2. **Atualize `.dev-agents/decisions/security/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além de princípios de segurança transversais que não estejam ligados a uma única feature
+3. **Escreva a auditoria de segurança em `.dev-agents/reviews/YYYY-MM-DD-security-review.md`** — relatório de auditoria detalhado
+4. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas, adicione bugs bloqueantes se forem encontradas vulnerabilidades críticas
+5. **Escreva em `.dev-agents/handoff.md`** — passe as correções de segurança necessárias e o checklist de hardening para o SDE, e o hardening de infra para DevOps, referenciando o(s) caminho(s) específico(s) dos arquivos por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 6. Faça commit dos arquivos de estado: `state(security): [what changed]`
 
 ## Tom

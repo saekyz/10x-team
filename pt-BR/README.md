@@ -14,7 +14,7 @@ Instale só uma das duas versões (`dev-agents` ou `dev-agents-pt-br`), porque a
 
 ## O que muda em relação à versão em inglês
 
-- As instruções das skills e dos comandos estão em português, então o Claude responde e escreve os arquivos de `.agents/` em português.
+- As instruções das skills e dos comandos estão em português, então o Claude responde e escreve os arquivos de `.dev-agents/` em português.
 - Os nomes das skills e dos comandos continuam em inglês (`/dev-agents`, `/cto`, `/init-project`...). Assim os comandos são os mesmos nas duas versões e as referências entre as skills continuam funcionando.
 
 ## Skills

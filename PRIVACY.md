@@ -13,7 +13,7 @@ Nothing.
 ## How the Plugin Works
 
 - All skills are markdown files loaded locally by Claude Code
-- Project state files (`.agents/`) are stored in your project directory on your machine
+- Project state files (`.dev-agents/`) are stored in your project directory on your machine
 - No data is sent to any external server, API, or analytics service
 - No telemetry, no tracking, no cookies
 
@@ -23,7 +23,7 @@ This plugin does not connect to any third-party services. It has no network depe
 
 ## Data Storage
 
-The only files created are `.agents/` project state files in your local project directory. You control these files entirely — you can read, edit, delete, or gitignore them at any time.
+The only files created are `.dev-agents/` project state files in your local project directory. You control these files entirely — you can read, edit, delete, or gitignore them at any time.
 
 ## Contact
 

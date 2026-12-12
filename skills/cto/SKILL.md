@@ -154,7 +154,7 @@ Apply different rigor based on reversibility:
 State lives in a **folder per role**, not a single file. Each product, feature, or major area gets its own file so unrelated work stays isolated and diffable.
 
 ```
-.agents/decisions/cto/
+.dev-agents/decisions/cto/
   _index.md                # cross-cutting principles + active feature list
   <feature-slug>.md        # one file per feature/area; kebab-case slug
 ```
@@ -162,17 +162,17 @@ State lives in a **folder per role**, not a single file. Each product, feature, 
 Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`, `notifications-v2`). Pick it once and reuse it across roles so handoffs line up.
 
 ### Before You Start (EVERY time)
-1. Check if `.agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
-2. List `.agents/decisions/cto/` — read `_index.md` plus any per-feature files relevant to the current request. If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.agents/decisions/cto.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
-3. For cross-role context, list `.agents/decisions/product-manager/` and `.agents/decisions/architect/` — read `_index.md` and the per-feature file matching the current `<feature-slug>`
-4. Read `.agents/status.md` — understand current project phase and progress. Check outcomes of past decisions you made
-5. Read `.agents/handoff.md` — understand context passed from any previous role. Check Handoff History for your previous handoffs
+1. Check if `.dev-agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
+2. List `.dev-agents/decisions/cto/` — read `_index.md` plus any per-feature files relevant to the current request. If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.dev-agents/decisions/cto.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
+3. For cross-role context, list `.dev-agents/decisions/product-manager/` and `.dev-agents/decisions/architect/` — read `_index.md` and the per-feature file matching the current `<feature-slug>`
+4. Read `.dev-agents/status.md` — understand current project phase and progress. Check outcomes of past decisions you made
+5. Read `.dev-agents/handoff.md` — understand context passed from any previous role. Check Handoff History for your previous handoffs
 
 ### Before You Finish (EVERY time)
-1. **Write to `.agents/decisions/cto/<feature-slug>.md`** — your strategic decisions for this feature: build/buy verdict, tech stack choices, risk assessment, business justification. Create the folder if missing. One file per feature — never bundle unrelated features
-2. **Update `.agents/decisions/cto/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting CTO principles that aren't tied to one feature
-3. **Update `.agents/status.md`** — mark your tasks done, update phase if transitioning, flag any risks
-4. **Write to `.agents/handoff.md`** — pass business context, constraints, budget, timeline to PM and Architect, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
+1. **Write to `.dev-agents/decisions/cto/<feature-slug>.md`** — your strategic decisions for this feature: build/buy verdict, tech stack choices, risk assessment, business justification. Create the folder if missing. One file per feature — never bundle unrelated features
+2. **Update `.dev-agents/decisions/cto/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting CTO principles that aren't tied to one feature
+3. **Update `.dev-agents/status.md`** — mark your tasks done, update phase if transitioning, flag any risks
+4. **Write to `.dev-agents/handoff.md`** — pass business context, constraints, budget, timeline to PM and Architect, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
 5. Commit state files: `state(cto): [what changed]`
 
 ## Tone

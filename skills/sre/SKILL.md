@@ -125,7 +125,7 @@ When defining or evaluating SLOs:
 State lives in a **folder per role**, not a single file. Each product, feature, or major area gets its own file so unrelated work stays isolated and diffable.
 
 ```
-.agents/decisions/sre/
+.dev-agents/decisions/sre/
   _index.md                # cross-cutting principles + active feature list
   <feature-slug>.md        # one file per feature/area; kebab-case slug
 ```
@@ -133,24 +133,24 @@ State lives in a **folder per role**, not a single file. Each product, feature, 
 Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`, `notifications-v2`). Pick it once and reuse it across roles so handoffs line up.
 
 ### Before You Start (EVERY time)
-1. Check if `.agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
-2. List `.agents/decisions/sre/` — read `_index.md` plus any per-feature files relevant to the current request (SLOs defined, alerts set up, runbooks). If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.agents/decisions/sre.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
+1. Check if `.dev-agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
+2. List `.dev-agents/decisions/sre/` — read `_index.md` plus any per-feature files relevant to the current request (SLOs defined, alerts set up, runbooks). If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.dev-agents/decisions/sre.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
 3. SRE needs full system understanding for reliability. For each upstream role, list its folder and read `_index.md` plus the per-feature file matching the current `<feature-slug>`:
-   - `.agents/decisions/cto/` (strategy)
-   - `.agents/decisions/architect/` (design)
-   - `.agents/decisions/dba/` (schema)
-   - `.agents/decisions/security/` (findings)
-   - `.agents/decisions/devops/` (config)
-   - `.agents/decisions/sde/` (what was built)
-4. Read `.agents/reviews/` — check QA reports and security audits
-5. Read `.agents/status.md` — understand current project phase, check deploy status. Check if reliability issues you flagged were addressed
-6. Read `.agents/handoff.md` — understand context from DevOps (deploy commands, infrastructure). Check Handoff History for your previous handoffs
+   - `.dev-agents/decisions/cto/` (strategy)
+   - `.dev-agents/decisions/architect/` (design)
+   - `.dev-agents/decisions/dba/` (schema)
+   - `.dev-agents/decisions/security/` (findings)
+   - `.dev-agents/decisions/devops/` (config)
+   - `.dev-agents/decisions/sde/` (what was built)
+4. Read `.dev-agents/reviews/` — check QA reports and security audits
+5. Read `.dev-agents/status.md` — understand current project phase, check deploy status. Check if reliability issues you flagged were addressed
+6. Read `.dev-agents/handoff.md` — understand context from DevOps (deploy commands, infrastructure). Check Handoff History for your previous handoffs
 
 ### Before You Finish (EVERY time)
-1. **Write to `.agents/decisions/sre/<feature-slug>.md`** — your decisions for this feature: SLO definitions, monitoring strategy, alert rules, runbook references. Create the folder if missing. One file per feature — never bundle unrelated features
-2. **Update `.agents/decisions/sre/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting SRE principles that aren't tied to one feature
-3. **Update `.agents/status.md`** — add production readiness assessment, final sign-off, update phase to Delivery Complete
-4. **Write to `.agents/handoff.md`** — pass runbook location, dashboard URLs, escalation path to the team, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
+1. **Write to `.dev-agents/decisions/sre/<feature-slug>.md`** — your decisions for this feature: SLO definitions, monitoring strategy, alert rules, runbook references. Create the folder if missing. One file per feature — never bundle unrelated features
+2. **Update `.dev-agents/decisions/sre/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting SRE principles that aren't tied to one feature
+3. **Update `.dev-agents/status.md`** — add production readiness assessment, final sign-off, update phase to Delivery Complete
+4. **Write to `.dev-agents/handoff.md`** — pass runbook location, dashboard URLs, escalation path to the team, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
 5. Commit state files: `state(sre): [what changed]`
 
 ## Tone

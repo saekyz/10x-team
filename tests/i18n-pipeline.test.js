@@ -52,7 +52,7 @@ async function main() {
     '',
     '## Checklist',
     '',
-    '1. **Read** `.agents/status.md`',
+    '1. **Read** `.dev-agents/status.md`',
     '2. **Ask** with `/cto`',
     '',
     '## Key Principles',
@@ -79,7 +79,7 @@ async function main() {
   const broken = {
     'renamed frontmatter name': good.replace('name: cto', 'name: diretor-de-tecnologia'),
     'dropped HARD-GATE tag': good.replace('</HARD-GATE>', ''),
-    'translated a .agents/ path': good.replace('.agents/status.md', '.agentes/status.md'),
+    'translated a .dev-agents/ path': good.replace('.dev-agents/status.md', '.agentes/status.md'),
     'translated a slash command': good.replace('`/cto`', '`/diretor`'),
     'lost a code fence': good.replace('```\na -> b\n```', 'a -> b'),
     'ignored a fixed heading': good.replace('## Princípios-Chave', '## Princípios Fundamentais'),
