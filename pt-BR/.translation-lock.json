@@ -6,46 +6,46 @@
       "sourceHash": "c93723630f4eabc9e0c9865f50e7518b3d8df49270e3fcea7a1c976fd923ffd0"
     },
     "commands/init-project.md": {
-      "sourceHash": "88c279166b634be12925eb94ffbc516d339f87b06a946b96d4deff25ec76f695"
+      "sourceHash": "19cb6da9269e29821a4e313553839b516a50197f0dd45a732b60642324fc4ad0"
     },
     "skills/cto/SKILL.md": {
-      "sourceHash": "ae57af3310090a0d8edc0caa0435bbf90c3d099b9d53cb79dc85530659281046"
+      "sourceHash": "4cf22690f17cbb150bd1cdd65005c7fc7ab41425a1f845fa31dbf6cc396adb31"
     },
     "skills/dba/SKILL.md": {
-      "sourceHash": "2a44b1eef383c696ba628bca342cd87f9e6202c88bb2fafb400cf46c5f431e15"
+      "sourceHash": "547d86a36421a841d314e72f13756613a5fa3a3456691aec2786868a697cfaa2"
     },
     "skills/dev-agents/SKILL.md": {
-      "sourceHash": "c746dcce2d29b4f4857b52b90d5b1cbecc9c6b4fdd4baccea259526c0cfce72b"
+      "sourceHash": "185e394acabacbae0f6fe16ea6ba4073c037a13e5d7062f617f90ad458e40a24"
     },
     "skills/devops-engineer/SKILL.md": {
-      "sourceHash": "15ae8a16e6b63898a77eb5c7764db6954a5724c20b252769f695ac5c1fcde5ff"
+      "sourceHash": "47625ace2025bf7e2812f11871f3b41493712bf7ed3eaf5d6c7976a2aa149fef"
     },
     "skills/engineering-manager/SKILL.md": {
-      "sourceHash": "cd6877b1fa9d29d3b56224feaf7174e34f5c8b30e9d49fbf35657ca849738ed8"
+      "sourceHash": "0daf3dd383cae86758e93901e27d7fbc7b4e97bd86a45ead6f6a6fc9bba2fb4f"
     },
     "skills/principal-architect/SKILL.md": {
-      "sourceHash": "f46b8d2a36e4bcfd4ec2ff36517daba9b403bddef3ff356ce01fad0a8055ba0d"
+      "sourceHash": "06ee8a7364fb201986c41ebfed23ff9f70293ad789a4e92514de28417e384717"
     },
     "skills/product-manager/SKILL.md": {
-      "sourceHash": "7e6dd34f5cea0d561b8e7a3fac61a0c23b52afd70040bfd307d586b2016ce1f1"
+      "sourceHash": "566bf142c024472cf22e3f92bbdf18ca50483dd2829408531d57318b7877717e"
     },
     "skills/qa-engineer/SKILL.md": {
-      "sourceHash": "c8a3e78b26568c9ec2df661ebd92efefa8f9b6b1fa302e07dbce568262f3940d"
+      "sourceHash": "9943ff5b5f8a088d3b4ab576c4803c5da93bf7e51de8c628df080722f4a74783"
     },
     "skills/sde/SKILL.md": {
-      "sourceHash": "9f4f8f8036ff52e6432d617023c245d7612b4e75a0a07aafa5ccb8885464bb44"
+      "sourceHash": "b703a188224a07104118c617fe99aac88929bfb48825398c1c95e18eb9f59134"
     },
     "skills/security-engineer/SKILL.md": {
-      "sourceHash": "4cf169b8420eb07088594bd20b5439ac71c02a36e96b5a953a30da608e113c96"
+      "sourceHash": "e5d6be1c357181c058e498c198d264469d109bd46b019b52dba3e5f3c3409b65"
     },
     "skills/senior-engineer/SKILL.md": {
-      "sourceHash": "ed4265b603d93dc4ffd14be57568bcc73c83b928b7b98d12d3f7d7d0725360ba"
+      "sourceHash": "45d2625974846869c5aaf73bcc75ae5df2531b811e4195efcda4f0c968e7b92d"
     },
     "skills/sre/SKILL.md": {
-      "sourceHash": "fb954dfafc936d88e6f29b9215d0e1d5bb3429306097e645f42950cb4d3d40c9"
+      "sourceHash": "4e3e873a4fd3cbd42560e20ceeb4f043376258f9fff1025a0df0d472a5ff847b"
     },
     "skills/staff-engineer/SKILL.md": {
-      "sourceHash": "4c6b3d5baab889ee569420eaf75d92657074077c6c18cb08abc0d7b8e62eb2a9"
+      "sourceHash": "1918bcd9c7229573bfc61d7dd692cb3393d80df724de435b554c7158a0f38fa0"
     }
   }
 }
