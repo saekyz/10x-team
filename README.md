@@ -26,7 +26,7 @@ Install only one of the two. Skill and command names stay in English (`/dev-agen
 
 ### Upgrading from 10x-Team
 
-This plugin used to be called **10x-Team**. If you installed it under the old name, remove it and install `dev-agents` as shown above. Projects that already have a `.10x/` state folder can keep their history by renaming it: `mv .10x .agents` (or `mv .dev-agents .agents` if you used v0.5.0).
+This plugin used to be called **10x-Team**. If you installed it under the old name, remove it and install `dev-agents` as shown above. Projects that already have a `.10x/` state folder can keep their history by renaming it: `mv .10x .dev-agents`. If a project got its state in `.agents/` from an earlier build of v0.5.0, move the state files (`decisions/`, `reviews/`, `adrs/`, `specs/`, `status.md`, `handoff.md`) from `.agents/` to `.dev-agents/`, and leave `.agents/skills/` where it is if you use it for Codex. The state folder is not `.agents/` because Codex keeps that folder read-only in its default sandbox.
 
 ## Available Skills
 
@@ -55,7 +55,7 @@ This plugin used to be called **10x-Team**. If you installed it under the old na
 
 ## How Roles Communicate
 
-Skills share context across conversations through file-based project state in `.agents/`.
+Skills share context across conversations through file-based project state in `.dev-agents/`.
 
 ### Setup
 
@@ -66,7 +66,7 @@ Skills share context across conversations through file-based project state in `.
 ### State Structure
 
 ```
-.agents/
+.dev-agents/
 ├── status.md              # Current phase, task progress, blockers
 ├── handoff.md             # Context passed from one role to the next
 ├── decisions/             # One file per role
@@ -90,18 +90,18 @@ Skills share context across conversations through file-based project state in `.
 
 ```
 /cto decides "Use Razorpay"
-  → writes decision to .agents/decisions/cto.md
+  → writes decision to .dev-agents/decisions/cto.md
   → writes handoff context for PM and Architect
 
 /principal-architect designs the payment service
-  → reads CTO decision from .agents/decisions/cto.md
+  → reads CTO decision from .dev-agents/decisions/cto.md
   → designs with full context
-  → writes architecture to .agents/decisions/architect.md
+  → writes architecture to .dev-agents/decisions/architect.md
 
 /sde implements the payment webhook
   → reads ALL decision files
   → codes with full team context
-  → writes what was built to .agents/decisions/sde.md
+  → writes what was built to .dev-agents/decisions/sde.md
 ```
 
 Every role reads its dependencies before acting and writes its decisions after completing work. The orchestrator (`/dev-agents`) enforces this with hard gates at every phase transition.
@@ -144,7 +144,7 @@ dev-agents/
 │   ├── qa-engineer/SKILL.md
 │   └── engineering-manager/SKILL.md
 ├── commands/
-│   └── init-project.md          # Initialize .agents/ project state
+│   └── init-project.md          # Initialize .dev-agents/ project state
 ├── pt-BR/                       # Generated pt-BR plugin (do not edit by hand)
 ├── i18n/pt-BR/config.json       # Fixed headings and terms for the pt-BR translation
 ├── scripts/i18n/                # Translation generator (CI only)
@@ -198,9 +198,9 @@ Detailed guidance for each phase.
 
 ## Project State Protocol
 ### Before You Start (EVERY time)
-Read relevant .agents/decisions/ files.
+Read relevant .dev-agents/decisions/ files.
 ### Before You Finish (EVERY time)
-Write your decisions to .agents/decisions/<role>.md.
+Write your decisions to .dev-agents/decisions/<role>.md.
 
 ## Key Principles
 Core rules that guide the skill's behavior.

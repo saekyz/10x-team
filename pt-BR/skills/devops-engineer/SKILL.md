@@ -136,7 +136,7 @@ Definir o plano de rollout
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal ganha seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar via diff.
 
 ```
-.agents/decisions/devops/
+.dev-agents/decisions/devops/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -144,18 +144,18 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha-o uma vez e reutilize-o entre os papéis para que os handoffs fiquem alinhados.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir, mas houver código, pare — execute `/dev-agents` primeiro para disparar o Discovery Protocol
-2. Liste `.agents/decisions/devops/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual (pipelines, estratégia de deploy, planos de rollback). Se houver entradas marcadas como `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/devops.md` legado (sem pasta), leia-o e migre o conteúdo dele para a pasta nesta execução e, em seguida, exclua o arquivo legado
-3. Para contexto upstream, liste `.agents/decisions/architect/` (necessidades de infraestrutura), `.agents/decisions/qa/` (prontidão para release) e `.agents/decisions/security/` (requisitos de hardening da infra) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual em cada um
-4. Leia `.agents/reviews/` — verifique os relatórios de QA e as auditorias de segurança
-5. Leia `.agents/status.md` — entenda a fase atual do projeto e verifique se o QA passou. Verifique o histórico de deploys
-6. Leia `.agents/handoff.md` — entenda o contexto vindo do QA (relatório de testes, prontidão para release). Verifique o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir, mas houver código, pare — execute `/dev-agents` primeiro para disparar o Discovery Protocol
+2. Liste `.dev-agents/decisions/devops/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual (pipelines, estratégia de deploy, planos de rollback). Se houver entradas marcadas como `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/devops.md` legado (sem pasta), leia-o e migre o conteúdo dele para a pasta nesta execução e, em seguida, exclua o arquivo legado
+3. Para contexto upstream, liste `.dev-agents/decisions/architect/` (necessidades de infraestrutura), `.dev-agents/decisions/qa/` (prontidão para release) e `.dev-agents/decisions/security/` (requisitos de hardening da infra) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual em cada um
+4. Leia `.dev-agents/reviews/` — verifique os relatórios de QA e as auditorias de segurança
+5. Leia `.dev-agents/status.md` — entenda a fase atual do projeto e verifique se o QA passou. Verifique o histórico de deploys
+6. Leia `.dev-agents/handoff.md` — entenda o contexto vindo do QA (relatório de testes, prontidão para release). Verifique o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/devops/<feature-slug>.md`** — suas decisões para esta feature: design do pipeline de CI/CD, estratégia de deploy, configuração de ambientes, plano de rollback. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/devops/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios transversais de DevOps que não estão ligados a uma única feature
-3. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas, atualize o status de deploy
-4. **Escreva em `.agents/handoff.md`** — passe para o SRE os comandos de deploy, as URLs dos ambientes e o procedimento de rollback, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/devops/<feature-slug>.md`** — suas decisões para esta feature: design do pipeline de CI/CD, estratégia de deploy, configuração de ambientes, plano de rollback. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/devops/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios transversais de DevOps que não estão ligados a uma única feature
+3. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas, atualize o status de deploy
+4. **Escreva em `.dev-agents/handoff.md`** — passe para o SRE os comandos de deploy, as URLs dos ambientes e o procedimento de rollback, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(devops): [what changed]`
 
 ## Tom

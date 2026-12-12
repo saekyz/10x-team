@@ -4,15 +4,15 @@ Configure os arquivos de estado compartilhado do projeto que permitem a comunica
 
 ## Passos
 
-1. **Verifique se o estado já existe** — Procure um diretório `.agents/` na raiz do projeto. Se ele existir, avise o usuário e pergunte se ele quer resetá-lo.
+1. **Verifique se o estado já existe** — Procure um diretório `.dev-agents/` na raiz do projeto. Se ele existir, avise o usuário e pergunte se ele quer resetá-lo.
 
-2. **Crie o diretório `.agents/`**, a subpasta `adrs/` e três arquivos de estado:
+2. **Crie o diretório `.dev-agents/`**, a subpasta `adrs/` e três arquivos de estado:
 
-### Diretório `.agents/adrs/`
+### Diretório `.dev-agents/adrs/`
 
 Crie esta pasta para os Architecture Decision Records. Adicione um arquivo `.gitkeep` para que ela seja rastreada pelo git. Os ADRs serão escritos aqui durante a fase de Design, antes de qualquer implementação começar.
 
-### `.agents/decisions.md`
+### `.dev-agents/decisions.md`
 
 ```markdown
 # Decisões do Projeto
@@ -34,7 +34,7 @@ Iniciado em: [Data de hoje]
 -->
 ```
 
-### `.agents/status.md`
+### `.dev-agents/status.md`
 
 ```markdown
 # Status do Projeto
@@ -73,7 +73,7 @@ Iniciado em: [Data de hoje]
 (nenhum identificado ainda)
 ```
 
-### `.agents/handoff.md`
+### `.dev-agents/handoff.md`
 
 ```markdown
 # Handoff Atual
@@ -98,8 +98,8 @@ Estado do projeto inicializado. Pronto para o primeiro papel começar o trabalho
 (nada ainda)
 ```
 
-3. **Verifique a adição de `.agents/` ao `.gitignore`** — Pergunte ao usuário: "Devo adicionar o estado em `.agents/` ao `.gitignore` (estado privado) ou deixá-lo rastreado (compartilhado com o time)?" O padrão é rastreado. Se ele escolher privado, adicione `.agents/*` e `!.agents/skills/` para que as skills do projeto que o Codex ou o OpenCode carregam de `.agents/skills/` continuem rastreadas.
+3. **Verifique a adição de `.dev-agents/` ao `.gitignore`** — Pergunte ao usuário: "Devo adicionar o estado em `.dev-agents/` ao `.gitignore` (estado privado) ou deixá-lo rastreado (compartilhado com o time)?" O padrão é rastreado. Se ele escolher privado, adicione `.dev-agents/*` e `!.agents/skills/` para que as skills do projeto que o Codex ou o OpenCode carregam de `.agents/skills/` continuem rastreadas.
 
 4. **Faça commit dos arquivos de estado** — Faça stage e commit com a mensagem: `chore(dev-agents): initialize project state`
 
-5. **Confirme** — Diga ao usuário: "Estado do projeto inicializado. Todas as skills dos Dev Agents agora vão ler e escrever em `.agents/` para compartilhar decisões, acompanhar o progresso e passar contexto entre os papéis."
+5. **Confirme** — Diga ao usuário: "Estado do projeto inicializado. Todas as skills dos Dev Agents agora vão ler e escrever em `.dev-agents/` para compartilhar decisões, acompanhar o progresso e passar contexto entre os papéis."

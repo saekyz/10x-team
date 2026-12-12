@@ -149,7 +149,7 @@ Ajuste a profundidade da análise ao impacto:
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área importante tem seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar via diff.
 
 ```
-.agents/decisions/architect/
+.dev-agents/decisions/architect/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -157,17 +157,17 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha-o uma vez e reutilize-o entre os papéis para que os handoffs se alinhem.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — rode `/dev-agents` primeiro para disparar o Discovery Protocol
-2. Liste `.agents/decisions/architect/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual. Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/architect.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois apague o arquivo legado
-3. Para contexto upstream, liste `.agents/decisions/cto/` (direção técnica) e `.agents/decisions/product-manager/` (requisitos e escopo) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual
-4. Leia `.agents/status.md` — entenda a fase atual do projeto e o progresso. Verifique se a sua arquitetura está sendo implementada conforme projetada
-5. Leia `.agents/handoff.md` — entenda o contexto passado pelo CTO/PM. Consulte o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — rode `/dev-agents` primeiro para disparar o Discovery Protocol
+2. Liste `.dev-agents/decisions/architect/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual. Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/architect.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois apague o arquivo legado
+3. Para contexto upstream, liste `.dev-agents/decisions/cto/` (direção técnica) e `.dev-agents/decisions/product-manager/` (requisitos e escopo) — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual
+4. Leia `.dev-agents/status.md` — entenda a fase atual do projeto e o progresso. Verifique se a sua arquitetura está sendo implementada conforme projetada
+5. Leia `.dev-agents/handoff.md` — entenda o contexto passado pelo CTO/PM. Consulte o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/architect/<feature-slug>.md`** — suas decisões de arquitetura para esta feature: design do sistema, fronteiras de componentes, contratos de API, fluxo de dados, modos de falha. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/architect/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios de arquitetura transversais que não estão ligados a uma única feature
-3. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas, atualize a fase para Design concluído se estiver em transição
-4. **Escreva em `.agents/handoff.md`** — passe o diagrama de arquitetura, a lista de componentes e os pontos de integração para o Staff Engineer e o EM, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/architect/<feature-slug>.md`** — suas decisões de arquitetura para esta feature: design do sistema, fronteiras de componentes, contratos de API, fluxo de dados, modos de falha. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/architect/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios de arquitetura transversais que não estão ligados a uma única feature
+3. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas, atualize a fase para Design concluído se estiver em transição
+4. **Escreva em `.dev-agents/handoff.md`** — passe o diagrama de arquitetura, a lista de componentes e os pontos de integração para o Staff Engineer e o EM, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(architect): [what changed]`
 
 ## Tom

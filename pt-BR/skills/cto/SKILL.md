@@ -154,7 +154,7 @@ Aplique rigor diferente com base na reversibilidade:
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal tem seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar via diff.
 
 ```
-.agents/decisions/cto/
+.dev-agents/decisions/cto/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -162,17 +162,17 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (por exemplo, `checkout-redesign`, `notifications-v2`). Escolha-o uma vez e reutilize-o entre os papéis para que os handoffs se alinhem.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir, mas houver código, pare — execute `/dev-agents` primeiro para acionar o Discovery Protocol
-2. Liste `.agents/decisions/cto/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual. Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/cto.md` legado (sem pasta), leia-o e migre o conteúdo para a pasta nesta execução, depois exclua o arquivo legado
-3. Para contexto entre papéis, liste `.agents/decisions/product-manager/` e `.agents/decisions/architect/` — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual
-4. Leia `.agents/status.md` — entenda a fase atual do projeto e o progresso. Verifique os resultados de decisões anteriores que você tomou
-5. Leia `.agents/handoff.md` — entenda o contexto passado por qualquer papel anterior. Verifique o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir, mas houver código, pare — execute `/dev-agents` primeiro para acionar o Discovery Protocol
+2. Liste `.dev-agents/decisions/cto/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual. Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/cto.md` legado (sem pasta), leia-o e migre o conteúdo para a pasta nesta execução, depois exclua o arquivo legado
+3. Para contexto entre papéis, liste `.dev-agents/decisions/product-manager/` e `.dev-agents/decisions/architect/` — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual
+4. Leia `.dev-agents/status.md` — entenda a fase atual do projeto e o progresso. Verifique os resultados de decisões anteriores que você tomou
+5. Leia `.dev-agents/handoff.md` — entenda o contexto passado por qualquer papel anterior. Verifique o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/cto/<feature-slug>.md`** — suas decisões estratégicas para esta feature: veredito de build/buy, escolhas de stack tecnológica, avaliação de riscos, justificativa de negócio. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/cto/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios transversais de CTO que não estão ligados a uma única feature
-3. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas, atualize a fase se estiver em transição, sinalize quaisquer riscos
-4. **Escreva em `.agents/handoff.md`** — passe o contexto de negócio, as restrições, o orçamento e o prazo para o PM e o Architect, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/cto/<feature-slug>.md`** — suas decisões estratégicas para esta feature: veredito de build/buy, escolhas de stack tecnológica, avaliação de riscos, justificativa de negócio. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/cto/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios transversais de CTO que não estão ligados a uma única feature
+3. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas, atualize a fase se estiver em transição, sinalize quaisquer riscos
+4. **Escreva em `.dev-agents/handoff.md`** — passe o contexto de negócio, as restrições, o orçamento e o prazo para o PM e o Architect, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(cto): [what changed]`
 
 ## Tom

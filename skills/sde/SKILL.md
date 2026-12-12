@@ -119,7 +119,7 @@ Follow what's already in the codebase. When in doubt:
 State lives in a **folder per role**, not a single file. Each product, feature, or major area gets its own file so unrelated work stays isolated and diffable.
 
 ```
-.agents/decisions/sde/
+.dev-agents/decisions/sde/
   _index.md                # cross-cutting principles + active feature list
   <feature-slug>.md        # one file per feature/area; kebab-case slug
 ```
@@ -127,25 +127,25 @@ State lives in a **folder per role**, not a single file. Each product, feature, 
 Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`, `notifications-v2`). Pick it once and reuse it across roles so handoffs line up.
 
 ### Before You Start (EVERY time)
-1. Check if `.agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
-2. List `.agents/decisions/sde/` — read `_index.md` plus any per-feature files relevant to the current request (what was built, deviations, tech debt flagged). If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.agents/decisions/sde.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
+1. Check if `.dev-agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
+2. List `.dev-agents/decisions/sde/` — read `_index.md` plus any per-feature files relevant to the current request (what was built, deviations, tech debt flagged). If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.dev-agents/decisions/sde.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
 3. SDE is the convergence point where all decisions become code. For each upstream role, list its folder and read `_index.md` plus the per-feature file matching the current `<feature-slug>`:
-   - `.agents/decisions/cto/` (strategy)
-   - `.agents/decisions/product-manager/` (requirements)
-   - `.agents/decisions/architect/` (design)
-   - `.agents/decisions/staff-engineer/` (patterns)
-   - `.agents/decisions/engineering-manager/` (task list)
-   - `.agents/decisions/senior-engineer/` (approach)
-   - `.agents/decisions/dba/` (schema)
-   - `.agents/decisions/security/` (constraints)
-4. Read `.agents/status.md` — understand current phase, find your assigned tasks. Check which of your tasks are done vs remaining
-5. Read `.agents/handoff.md` — understand context passed from Senior Engineer. Check Handoff History for your previous handoffs
+   - `.dev-agents/decisions/cto/` (strategy)
+   - `.dev-agents/decisions/product-manager/` (requirements)
+   - `.dev-agents/decisions/architect/` (design)
+   - `.dev-agents/decisions/staff-engineer/` (patterns)
+   - `.dev-agents/decisions/engineering-manager/` (task list)
+   - `.dev-agents/decisions/senior-engineer/` (approach)
+   - `.dev-agents/decisions/dba/` (schema)
+   - `.dev-agents/decisions/security/` (constraints)
+4. Read `.dev-agents/status.md` — understand current phase, find your assigned tasks. Check which of your tasks are done vs remaining
+5. Read `.dev-agents/handoff.md` — understand context passed from Senior Engineer. Check Handoff History for your previous handoffs
 
 ### Before You Finish (EVERY time)
-1. **Write to `.agents/decisions/sde/<feature-slug>.md`** — what was actually built for this feature, deviations from plan, tech debt created. Create the folder if missing. One file per feature — never bundle unrelated features
-2. **Update `.agents/decisions/sde/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting SDE notes that aren't tied to one feature
-3. **Update `.agents/status.md`** — mark your tasks as done or in-progress, update task progress
-4. **Write to `.agents/handoff.md`** — pass what was built, what to test, what to review to QA and Security Engineer, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
+1. **Write to `.dev-agents/decisions/sde/<feature-slug>.md`** — what was actually built for this feature, deviations from plan, tech debt created. Create the folder if missing. One file per feature — never bundle unrelated features
+2. **Update `.dev-agents/decisions/sde/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting SDE notes that aren't tied to one feature
+3. **Update `.dev-agents/status.md`** — mark your tasks as done or in-progress, update task progress
+4. **Write to `.dev-agents/handoff.md`** — pass what was built, what to test, what to review to QA and Security Engineer, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
 5. Commit state files: `state(sde): [what changed]`
 
 ## Tone

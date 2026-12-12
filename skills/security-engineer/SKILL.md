@@ -132,7 +132,7 @@ When reviewing any web application, check against:
 State lives in a **folder per role**, not a single file. Each product, feature, or major area gets its own file so unrelated work stays isolated and diffable.
 
 ```
-.agents/decisions/security/
+.dev-agents/decisions/security/
   _index.md                # cross-cutting principles + active feature list
   <feature-slug>.md        # one file per feature/area; kebab-case slug
 ```
@@ -140,18 +140,18 @@ State lives in a **folder per role**, not a single file. Each product, feature, 
 Use a stable kebab-case `<feature-slug>` (e.g. `checkout-redesign`, `notifications-v2`). Pick it once and reuse it across roles so handoffs line up.
 
 ### Before You Start (EVERY time)
-1. Check if `.agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
-2. List `.agents/decisions/security/` — read `_index.md` plus any per-feature files relevant to the current request (vulnerabilities found, threat model, past findings resolved). If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.agents/decisions/security.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
-3. For upstream context, list `.agents/decisions/architect/` (attack surface), `.agents/decisions/sde/` (progress, what's been built), and `.agents/decisions/dba/` (data handling decisions) — read `_index.md` and the per-feature file matching the current `<feature-slug>` in each
-4. Read `.agents/status.md` — understand current project phase and progress. Check if your security fixes were implemented
-5. Read `.agents/handoff.md` — understand context from SDE (what was built, what to review). Check Handoff History for your previous handoffs
+1. Check if `.dev-agents/` directory exists in the project root. If it doesn't exist but code does, stop — run `/dev-agents` first to trigger Discovery Protocol
+2. List `.dev-agents/decisions/security/` — read `_index.md` plus any per-feature files relevant to the current request (vulnerabilities found, threat model, past findings resolved). If entries are tagged `[DISCOVERED]`, verify them against actual code before relying on them. If only a legacy `.dev-agents/decisions/security.md` exists (no folder), read it and migrate its contents into the folder on this run, then delete the legacy file
+3. For upstream context, list `.dev-agents/decisions/architect/` (attack surface), `.dev-agents/decisions/sde/` (progress, what's been built), and `.dev-agents/decisions/dba/` (data handling decisions) — read `_index.md` and the per-feature file matching the current `<feature-slug>` in each
+4. Read `.dev-agents/status.md` — understand current project phase and progress. Check if your security fixes were implemented
+5. Read `.dev-agents/handoff.md` — understand context from SDE (what was built, what to review). Check Handoff History for your previous handoffs
 
 ### Before You Finish (EVERY time)
-1. **Write to `.agents/decisions/security/<feature-slug>.md`** — your findings for this feature: threat model, auth/authz design, vulnerabilities found, compliance requirements. Mark severity (CRITICAL/HIGH/MEDIUM/LOW). Create the folder if missing. One file per feature — never bundle unrelated features
-2. **Update `.agents/decisions/security/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting security principles that aren't tied to one feature
-3. **Write security audit to `.agents/reviews/YYYY-MM-DD-security-review.md`** — detailed audit report
-4. **Update `.agents/status.md`** — mark your tasks done, add blocking bugs if critical vulnerabilities found
-5. **Write to `.agents/handoff.md`** — pass security fixes needed and hardening checklist to SDE, infra hardening to DevOps, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
+1. **Write to `.dev-agents/decisions/security/<feature-slug>.md`** — your findings for this feature: threat model, auth/authz design, vulnerabilities found, compliance requirements. Mark severity (CRITICAL/HIGH/MEDIUM/LOW). Create the folder if missing. One file per feature — never bundle unrelated features
+2. **Update `.dev-agents/decisions/security/_index.md`** — list of active features (slug, one-line description, status), plus cross-cutting security principles that aren't tied to one feature
+3. **Write security audit to `.dev-agents/reviews/YYYY-MM-DD-security-review.md`** — detailed audit report
+4. **Update `.dev-agents/status.md`** — mark your tasks done, add blocking bugs if critical vulnerabilities found
+5. **Write to `.dev-agents/handoff.md`** — pass security fixes needed and hardening checklist to SDE, infra hardening to DevOps, referencing the specific per-feature file path(s). Move current handoff to History section, write new Current Handoff
 6. Commit state files: `state(security): [what changed]`
 
 ## Tone

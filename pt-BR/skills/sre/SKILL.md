@@ -125,7 +125,7 @@ Ao definir ou avaliar SLOs:
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal ganha seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar em diffs.
 
 ```
-.agents/decisions/sre/
+.dev-agents/decisions/sre/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -133,24 +133,24 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha uma vez e reutilize entre os papéis para que os handoffs se alinhem.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se não existir, mas houver código, pare — rode `/dev-agents` primeiro para disparar o Discovery Protocol
-2. Liste `.agents/decisions/sre/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual (SLOs definidos, alertas configurados, runbooks). Se houver entradas marcadas como `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/sre.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois exclua o arquivo legado
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se não existir, mas houver código, pare — rode `/dev-agents` primeiro para disparar o Discovery Protocol
+2. Liste `.dev-agents/decisions/sre/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual (SLOs definidos, alertas configurados, runbooks). Se houver entradas marcadas como `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/sre.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois exclua o arquivo legado
 3. O SRE precisa de entendimento completo do sistema para garantir confiabilidade. Para cada papel upstream, liste sua pasta e leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual:
-   - `.agents/decisions/cto/` (estratégia)
-   - `.agents/decisions/architect/` (design)
-   - `.agents/decisions/dba/` (schema)
-   - `.agents/decisions/security/` (achados)
-   - `.agents/decisions/devops/` (configuração)
-   - `.agents/decisions/sde/` (o que foi construído)
-4. Leia `.agents/reviews/` — confira relatórios de QA e auditorias de segurança
-5. Leia `.agents/status.md` — entenda a fase atual do projeto, confira o status de deploy. Verifique se os problemas de confiabilidade que você sinalizou foram tratados
-6. Leia `.agents/handoff.md` — entenda o contexto vindo do DevOps (comandos de deploy, infraestrutura). Confira o Handoff History para ver seus handoffs anteriores
+   - `.dev-agents/decisions/cto/` (estratégia)
+   - `.dev-agents/decisions/architect/` (design)
+   - `.dev-agents/decisions/dba/` (schema)
+   - `.dev-agents/decisions/security/` (achados)
+   - `.dev-agents/decisions/devops/` (configuração)
+   - `.dev-agents/decisions/sde/` (o que foi construído)
+4. Leia `.dev-agents/reviews/` — confira relatórios de QA e auditorias de segurança
+5. Leia `.dev-agents/status.md` — entenda a fase atual do projeto, confira o status de deploy. Verifique se os problemas de confiabilidade que você sinalizou foram tratados
+6. Leia `.dev-agents/handoff.md` — entenda o contexto vindo do DevOps (comandos de deploy, infraestrutura). Confira o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/sre/<feature-slug>.md`** — suas decisões para esta feature: definições de SLO, estratégia de monitoramento, regras de alerta, referências a runbooks. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/sre/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios de SRE transversais que não estão vinculados a uma única feature
-3. **Atualize `.agents/status.md`** — adicione a avaliação de prontidão para produção, o sign-off final, atualize a fase para Delivery Complete
-4. **Escreva em `.agents/handoff.md`** — passe para o time a localização dos runbooks, URLs dos dashboards e o caminho de escalonamento, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History, escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/sre/<feature-slug>.md`** — suas decisões para esta feature: definições de SLO, estratégia de monitoramento, regras de alerta, referências a runbooks. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/sre/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios de SRE transversais que não estão vinculados a uma única feature
+3. **Atualize `.dev-agents/status.md`** — adicione a avaliação de prontidão para produção, o sign-off final, atualize a fase para Delivery Complete
+4. **Escreva em `.dev-agents/handoff.md`** — passe para o time a localização dos runbooks, URLs dos dashboards e o caminho de escalonamento, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History, escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(sre): [o que mudou]`
 
 ## Tom

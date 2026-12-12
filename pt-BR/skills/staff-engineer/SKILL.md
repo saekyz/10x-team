@@ -174,7 +174,7 @@ Critérios de sucesso fortes permitem iterar de forma independente. Critérios f
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal tem seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar em diffs.
 
 ```
-.agents/decisions/staff-engineer/
+.dev-agents/decisions/staff-engineer/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -182,17 +182,17 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha uma vez e reutilize entre os papéis para que os handoffs se alinhem.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se não existir mas houver código, pare — rode `/dev-agents` primeiro para acionar o Discovery Protocol
-2. Liste `.agents/decisions/staff-engineer/` — leia `_index.md` e os arquivos por feature relevantes para a solicitação atual. Garanta consistência com as orientações anteriores. Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/staff-engineer.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois apague o arquivo legado
-3. Para contexto upstream, liste `.agents/decisions/architect/` — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual para as decisões de design do sistema
-4. Leia `.agents/status.md` — entenda a fase atual e o progresso do projeto. Verifique se seus padrões estão sendo seguidos
-5. Leia `.agents/handoff.md` — entenda o contexto passado pelo Architect. Consulte o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se não existir mas houver código, pare — rode `/dev-agents` primeiro para acionar o Discovery Protocol
+2. Liste `.dev-agents/decisions/staff-engineer/` — leia `_index.md` e os arquivos por feature relevantes para a solicitação atual. Garanta consistência com as orientações anteriores. Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/staff-engineer.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois apague o arquivo legado
+3. Para contexto upstream, liste `.dev-agents/decisions/architect/` — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual para as decisões de design do sistema
+4. Leia `.dev-agents/status.md` — entenda a fase atual e o progresso do projeto. Verifique se seus padrões estão sendo seguidos
+5. Leia `.dev-agents/handoff.md` — entenda o contexto passado pelo Architect. Consulte o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/staff-engineer/<feature-slug>.md`** — suas decisões para esta feature: padrões de código, padrões a seguir, preocupações transversais (logging, tratamento de erros). Crie a pasta se não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/staff-engineer/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios transversais de staff que não estão ligados a uma única feature
-3. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas
-4. **Escreva em `.agents/handoff.md`** — passe o guia de padrões, referências de código de exemplo e notas sobre dívida técnica para o Senior Engineer e o SDE, referenciando o(s) caminho(s) específico(s) dos arquivos por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/staff-engineer/<feature-slug>.md`** — suas decisões para esta feature: padrões de código, padrões a seguir, preocupações transversais (logging, tratamento de erros). Crie a pasta se não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/staff-engineer/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além dos princípios transversais de staff que não estão ligados a uma única feature
+3. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas
+4. **Escreva em `.dev-agents/handoff.md`** — passe o guia de padrões, referências de código de exemplo e notas sobre dívida técnica para o Senior Engineer e o SDE, referenciando o(s) caminho(s) específico(s) dos arquivos por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(staff): [what changed]`
 
 ## Tom

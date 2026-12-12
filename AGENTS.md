@@ -35,7 +35,7 @@ English in `skills/` and `commands/` is the only source. `pt-BR/` is regenerated
 
 A local `personalDocs/` folder for author notes is gitignored and never committed.
 
-State written at runtime by the skills themselves lives under `.agents/` in the *consuming* project, not in this repo. Do not create `.agents/` here.
+State written at runtime by the skills themselves lives under `.dev-agents/` in the *consuming* project, not in this repo. Do not create `.dev-agents/` here.
 
 ## Required SKILL.md structure
 
@@ -48,7 +48,7 @@ Every skill file must contain, in order:
 5. `## Checklist`
 6. `## Process Flow`
 7. `## The Process`
-8. `## Project State Protocol` with **Before You Start** and **Before You Finish** subsections that read/write `.agents/decisions/<role>.md`
+8. `## Project State Protocol` with **Before You Start** and **Before You Finish** subsections that read/write `.dev-agents/decisions/<role>.md`
 9. `## Key Principles`
 10. `## Anti-Patterns to Flag`
 11. `## Tone`
@@ -62,7 +62,7 @@ node tests/validate-skills.test.js
 ## Conventions for agents
 
 - **Edit existing files over creating new ones.** New skills need explicit user approval — this plugin's value comes from a curated set of roles, not quantity.
-- **Preserve the file-based handoff model.** Every role reads its upstream decisions from `.agents/decisions/` before acting and writes its own decisions after. Do not introduce in-memory state, globals, or cross-skill imports.
+- **Preserve the file-based handoff model.** Every role reads its upstream decisions from `.dev-agents/decisions/` before acting and writes its own decisions after. Do not introduce in-memory state, globals, or cross-skill imports.
 - **No code beyond what's here.** This repo is Markdown + one Node validator. Don't add package managers, build tooling, TypeScript configs, or frameworks without being asked.
 - **Match the existing voice of each role.** The CTO skill speaks strategically; the SDE skill speaks tactically. Read the surrounding file before editing.
 - **Frontmatter `description` is load-bearing** — it's how the harness decides when to trigger the skill. Keep it specific and trigger-oriented ("Use this when...").

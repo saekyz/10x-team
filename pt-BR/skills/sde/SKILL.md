@@ -119,7 +119,7 @@ Siga o que já existe na codebase. Na dúvida:
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área importante tem seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar via diff.
 
 ```
-.agents/decisions/sde/
+.dev-agents/decisions/sde/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -127,25 +127,25 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha-o uma vez e reutilize-o entre os papéis para que os handoffs fiquem alinhados.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — rode `/dev-agents` primeiro para acionar o Discovery Protocol
-2. Liste `.agents/decisions/sde/` — leia `_index.md` e quaisquer arquivos por feature relevantes para a solicitação atual (o que foi construído, desvios, tech debt sinalizado). Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/sde.md` legado (sem pasta), leia-o e migre o conteúdo para a pasta nesta execução, depois apague o arquivo legado
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — rode `/dev-agents` primeiro para acionar o Discovery Protocol
+2. Liste `.dev-agents/decisions/sde/` — leia `_index.md` e quaisquer arquivos por feature relevantes para a solicitação atual (o que foi construído, desvios, tech debt sinalizado). Se houver entradas marcadas com `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/sde.md` legado (sem pasta), leia-o e migre o conteúdo para a pasta nesta execução, depois apague o arquivo legado
 3. O SDE é o ponto de convergência onde todas as decisões viram código. Para cada papel upstream, liste a pasta dele e leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual:
-   - `.agents/decisions/cto/` (estratégia)
-   - `.agents/decisions/product-manager/` (requisitos)
-   - `.agents/decisions/architect/` (design)
-   - `.agents/decisions/staff-engineer/` (padrões)
-   - `.agents/decisions/engineering-manager/` (lista de tarefas)
-   - `.agents/decisions/senior-engineer/` (abordagem)
-   - `.agents/decisions/dba/` (schema)
-   - `.agents/decisions/security/` (restrições)
-4. Leia `.agents/status.md` — entenda a fase atual, encontre as tarefas atribuídas a você. Verifique quais das suas tarefas estão concluídas e quais restam
-5. Leia `.agents/handoff.md` — entenda o contexto passado pelo Senior Engineer. Verifique o Handoff History para ver seus handoffs anteriores
+   - `.dev-agents/decisions/cto/` (estratégia)
+   - `.dev-agents/decisions/product-manager/` (requisitos)
+   - `.dev-agents/decisions/architect/` (design)
+   - `.dev-agents/decisions/staff-engineer/` (padrões)
+   - `.dev-agents/decisions/engineering-manager/` (lista de tarefas)
+   - `.dev-agents/decisions/senior-engineer/` (abordagem)
+   - `.dev-agents/decisions/dba/` (schema)
+   - `.dev-agents/decisions/security/` (restrições)
+4. Leia `.dev-agents/status.md` — entenda a fase atual, encontre as tarefas atribuídas a você. Verifique quais das suas tarefas estão concluídas e quais restam
+5. Leia `.dev-agents/handoff.md` — entenda o contexto passado pelo Senior Engineer. Verifique o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/sde/<feature-slug>.md`** — o que foi realmente construído para esta feature, desvios do plano, tech debt criado. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/sde/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além de notas transversais do SDE que não estejam ligadas a uma única feature
-3. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas ou em andamento, atualize o progresso das tarefas
-4. **Escreva em `.agents/handoff.md`** — passe para QA e Security Engineer o que foi construído, o que testar e o que revisar, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/sde/<feature-slug>.md`** — o que foi realmente construído para esta feature, desvios do plano, tech debt criado. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/sde/_index.md`** — lista de features ativas (slug, descrição de uma linha, status), além de notas transversais do SDE que não estejam ligadas a uma única feature
+3. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas ou em andamento, atualize o progresso das tarefas
+4. **Escreva em `.dev-agents/handoff.md`** — passe para QA e Security Engineer o que foi construído, o que testar e o que revisar, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(sde): [what changed]`
 
 ## Tom

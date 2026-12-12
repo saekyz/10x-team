@@ -10,9 +10,9 @@ OpenCode loads [Agent Skills](https://opencode.ai/docs/skills) from `~/.config/o
 ## Install for all your projects
 
 ```bash
-git clone https://github.com/saekyz/dev-agents.git ~/.dev-agents
+git clone https://github.com/saekyz/dev-agents.git ~/.dev-agents-plugin
 mkdir -p ~/.config/opencode/skills
-for s in ~/.dev-agents/skills/*/; do ln -sfn "$s" ~/.config/opencode/skills/"$(basename "$s")"; done
+for s in ~/.dev-agents-plugin/skills/*/; do ln -sfn "$s" ~/.config/opencode/skills/"$(basename "$s")"; done
 ```
 
 ## Install for one project
@@ -32,7 +32,7 @@ Start with the orchestrator skill, `dev-agents` (`skills/dev-agents/SKILL.md`). 
 ## Update
 
 ```bash
-git -C ~/.dev-agents pull
+git -C ~/.dev-agents-plugin pull
 ```
 
 The symlinked install picks up changes automatically. For a per-project copy, repeat the copy step.

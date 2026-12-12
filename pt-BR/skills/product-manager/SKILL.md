@@ -132,7 +132,7 @@ Quando várias features disputam atenção:
 O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produto, feature ou área principal ganha seu próprio arquivo, para que trabalhos não relacionados fiquem isolados e fáceis de comparar via diff.
 
 ```
-.agents/decisions/product-manager/
+.dev-agents/decisions/product-manager/
   _index.md                # princípios transversais + lista de features ativas
   <feature-slug>.md        # um arquivo por feature/área; slug em kebab-case
 ```
@@ -140,17 +140,17 @@ O estado fica em uma **pasta por papel**, não em um único arquivo. Cada produt
 Use um `<feature-slug>` estável em kebab-case (ex.: `checkout-redesign`, `notifications-v2`). Escolha-o uma vez e reutilize-o entre os papéis para que os handoffs fiquem alinhados.
 
 ### Antes de Começar (TODA vez)
-1. Verifique se o diretório `.agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — execute `/dev-agents` primeiro para acionar o Discovery Protocol
-2. Liste `.agents/decisions/product-manager/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual. Se houver entradas marcadas como `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.agents/decisions/product-manager.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois apague o arquivo legado
-3. Para a direção estratégica, liste `.agents/decisions/cto/` — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual
-4. Leia `.agents/status.md` — entenda a fase atual do projeto e o progresso. Verifique se as features que você definiu estão no prazo
-5. Leia `.agents/handoff.md` — entenda o contexto passado pelo CTO ou pelo papel anterior. Consulte o Handoff History para ver seus handoffs anteriores
+1. Verifique se o diretório `.dev-agents/` existe na raiz do projeto. Se ele não existir mas houver código, pare — execute `/dev-agents` primeiro para acionar o Discovery Protocol
+2. Liste `.dev-agents/decisions/product-manager/` — leia `_index.md` e todos os arquivos por feature relevantes para a solicitação atual. Se houver entradas marcadas como `[DISCOVERED]`, verifique-as contra o código real antes de confiar nelas. Se existir apenas um `.dev-agents/decisions/product-manager.md` legado (sem pasta), leia-o e migre seu conteúdo para a pasta nesta execução, depois apague o arquivo legado
+3. Para a direção estratégica, liste `.dev-agents/decisions/cto/` — leia `_index.md` e o arquivo por feature correspondente ao `<feature-slug>` atual
+4. Leia `.dev-agents/status.md` — entenda a fase atual do projeto e o progresso. Verifique se as features que você definiu estão no prazo
+5. Leia `.dev-agents/handoff.md` — entenda o contexto passado pelo CTO ou pelo papel anterior. Consulte o Handoff History para ver seus handoffs anteriores
 
 ### Antes de Terminar (TODA vez)
-1. **Escreva em `.agents/decisions/product-manager/<feature-slug>.md`** — a fonte da verdade por feature: declaração do problema, usuário-alvo, escopo, user stories, definição do MVP, critérios de sucesso, o que está explicitamente fora do escopo, priorização (P0/P1/P2/P3), riscos. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
-2. **Atualize `.agents/decisions/product-manager/_index.md`** — lista de features ativas (slug, descrição de uma linha, status, nível P), além de princípios transversais de PM que não estejam ligados a uma única feature
-3. **Atualize `.agents/status.md`** — marque suas tarefas como concluídas, atualize a fase se estiver em transição
-4. **Escreva em `.agents/handoff.md`** — passe requisitos, critérios de aceitação e ordem de prioridade para o Architect, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature para que o próximo papel leia o arquivo certo. Mova o handoff atual para a seção History e escreva o novo Current Handoff
+1. **Escreva em `.dev-agents/decisions/product-manager/<feature-slug>.md`** — a fonte da verdade por feature: declaração do problema, usuário-alvo, escopo, user stories, definição do MVP, critérios de sucesso, o que está explicitamente fora do escopo, priorização (P0/P1/P2/P3), riscos. Crie a pasta se ela não existir. Um arquivo por feature — nunca agrupe features não relacionadas
+2. **Atualize `.dev-agents/decisions/product-manager/_index.md`** — lista de features ativas (slug, descrição de uma linha, status, nível P), além de princípios transversais de PM que não estejam ligados a uma única feature
+3. **Atualize `.dev-agents/status.md`** — marque suas tarefas como concluídas, atualize a fase se estiver em transição
+4. **Escreva em `.dev-agents/handoff.md`** — passe requisitos, critérios de aceitação e ordem de prioridade para o Architect, referenciando o(s) caminho(s) específico(s) do(s) arquivo(s) por feature para que o próximo papel leia o arquivo certo. Mova o handoff atual para a seção History e escreva o novo Current Handoff
 5. Faça commit dos arquivos de estado: `state(pm): [what changed]`
 
 ## Tom
